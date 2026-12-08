@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VIE Innovate · Concept prototype</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<style>
+:root{--g:#2d6a43;--g2:#245637;--gl:#e7f0ea;--ink:#1d2433;--mut:#5c6577;--bg:#f4f5f7;--card:#fff;--bd:#e3e6eb;--o:#e8772e;--ol:#fdf0e6;--r:#c84a3a;--b:#2f5fd0;--bl:#e9effc;--y:#f2b705;--rad:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.proto{background:#fff6d6;color:#6b5300;font-size:12.5px;text-align:center;padding:5px 10px;border-bottom:1px solid #f0e0a0}
+.proto b{font-weight:700}
+header.top{background:var(--g);color:#fff;position:sticky;top:0;z-index:50}
+.topin{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 18px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.2px;font-size:17px;white-space:nowrap}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center}
+.brand small{font-weight:600;opacity:.75;font-size:11.5px;display:block;margin-top:-3px}
+nav.main{display:flex;gap:4px;flex:1}
+nav.main a{padding:8px 12px;border-radius:9px;font-weight:600;font-size:14.5px;opacity:.92;white-space:nowrap}
+nav.main a.on,nav.main a:hover{background:rgba(255,255,255,.14);opacity:1}
+.tright{display:flex;align-items:center;gap:10px}
+.langbtn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13.5px;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 18px 90px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.side{grid-template-columns:minmax(0,1fr) 360px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:18px}
+.card h3{margin:0 0 10px;font-size:17px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.3px}
+h2{font-size:21px;margin:0 0 12px;letter-spacing:-.2px}
+.mut{color:var(--mut)}
+.sm{font-size:13px}
+.xs{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}
+.wrapr{flex-wrap:wrap}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--bd);background:#fff;padding:9px 15px;font-weight:650;font-size:14.5px;color:var(--ink)}
+.btn:hover{border-color:#c9ced6}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.grn{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.org{background:var(--o);color:#fff;border-color:var(--o)}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.big{padding:13px 20px;font-size:16px;border-radius:12px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:650;background:#eef0f3;color:#3b4456;white-space:nowrap}
+.chip.g{background:var(--gl);color:var(--g2)}.chip.o{background:var(--ol);color:#a24f12}.chip.b{background:var(--bl);color:#2348a6}.chip.r{background:#fbe9e6;color:#9b2f22}.chip.y{background:#fff4cc;color:#7a5a00}.chip.d{background:var(--ink);color:#fff}
+.st-submitted{background:#eef0f3;color:#3b4456}.st-screening{background:#fff4cc;color:#7a5a00}.st-backlog{background:var(--bl);color:#2348a6}.st-poc{background:var(--ol);color:#a24f12}.st-implemented{background:var(--gl);color:var(--g2)}.st-declined{background:#fbe9e6;color:#9b2f22}
+.hero{background:linear-gradient(120deg,#245637,#2d6a43 55%,#3f8457);color:#fff;border-radius:18px;padding:26px 28px;position:relative;overflow:hidden}
+.hero h1{color:#fff}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.wiz{background:#fff;color:var(--ink);border-radius:16px;padding:20px;margin-top:18px;position:relative;z-index:2}
+.wizq{font-size:18px;font-weight:750;margin:2px 0 14px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:.15s}
+.opt:hover{border-color:var(--g);background:#f8fbf9}
+.opt .oi{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.opt .oi svg.i,.oi svg.i{width:24px;height:24px}
+.thumb svg.i{width:38px;height:38px}
+.badge .bi svg.i{width:26px;height:26px}
+.brand .logo svg.i{width:20px;height:20px}
+.card h3.mt{margin-top:22px}
+.startup{min-width:0}
+.startup .row{flex-wrap:wrap}
+.opt b{display:block;font-size:15.5px}
+.opt span.d{font-size:13px;color:var(--mut)}
+.crumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ideacard{display:flex;gap:14px;background:#fff;border:1px solid var(--bd);border-radius:var(--rad);padding:14px;transition:.15s}
+.ideacard:hover{border-color:#c5ccd6;box-shadow:0 2px 10px rgba(20,30,50,.05)}
+.thumb{width:92px;height:92px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.ideacard h4{margin:2px 0 4px;font-size:16px;line-height:1.3}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vote{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:56px;border:1px solid var(--bd);border-radius:12px;background:#fff;padding:6px 8px;font-weight:750}
+.vote.on{background:var(--gl);border-color:#b7d3c1;color:var(--g2)}
+.chan{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--bd);display:flex;flex-direction:column}
+.chan .art{height:150px;display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
+.chan .art svg.i{width:70px;height:70px;opacity:.95}
+.chan .bd{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.chan h3{margin:0 0 6px;font-size:19px}
+label.f{display:block;font-weight:650;font-size:14px;margin:14px 0 6px}
+label.f .mut{font-weight:400}
+.in,textarea.in,select.in{width:100%;border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;background:#fff;outline:none}
+.in:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(45,106,67,.12)}
+textarea.in{min-height:92px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.ck{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--bd);border-radius:22px;padding:6px 12px;font-size:13.5px;cursor:pointer;user-select:none;background:#fff}
+.ck input{accent-color:var(--g)}
+.ck.on{border-color:var(--g);background:var(--gl)}
+.mention{position:relative}
+.mbox{position:absolute;z-index:20;left:0;top:100%;margin-top:4px;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);min-width:240px;overflow:hidden}
+.mbox button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:#fff;padding:9px 12px;text-align:left}
+.mbox button:hover{background:var(--gl)}
+.tracker{display:flex;align-items:flex-start;gap:0;margin:8px 0 4px}
+.tstep{flex:1;text-align:center;position:relative;font-size:12.5px;color:var(--mut)}
+.tstep .dot{width:30px;height:30px;border-radius:50%;margin:0 auto 6px;background:#e7e9ed;color:#8a93a3;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;border:3px solid #fff}
+.tstep:before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:4px;background:#e7e9ed;z-index:1}
+.tstep:first-child:before{display:none}
+.tstep.done .dot{background:var(--g);color:#fff}.tstep.done:before{background:var(--g)}
+.tstep.cur .dot{background:var(--o);color:#fff;box-shadow:0 0 0 4px var(--ol)}.tstep.cur:before{background:var(--g)}
+.tstep.cur{color:var(--ink);font-weight:700}
+.tstep.x .dot{background:var(--r);color:#fff}
+.bar{height:10px;background:#eceef2;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#58a873);border-radius:6px;transition:width .4s}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;font-weight:650;width:84px}
+.badge .bi{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#eceef2;color:#9aa1ad}
+.badge.on .bi{background:linear-gradient(135deg,#f6b24a,#e8772e);color:#fff;box-shadow:0 3px 10px rgba(232,119,46,.35)}
+.chat{display:flex;flex-direction:column;height:430px;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#fff}
+.chathead{background:linear-gradient(120deg,#2f5fd0,#5a3fc0);color:#fff;padding:12px 14px}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f8f9fb}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13.8px;white-space:pre-wrap}
+.msg.ai{background:#fff;border:1px solid var(--bd);align-self:flex-start;border-top-left-radius:4px}
+.msg.me{background:var(--ink);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.chatin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bd)}
+.chatin input{flex:1}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:200;transition:.25s;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.stepper{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.stepper button{flex:none;border:1.5px solid var(--bd);background:#fff;border-radius:22px;padding:7px 13px;font-weight:650;font-size:13px;display:flex;gap:7px;align-items:center}
+.stepper button.on{border-color:var(--b);color:var(--b);background:var(--bl)}
+.stepper .n{background:#eef0f3;border-radius:10px;padding:0 7px;font-size:12px}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;padding-bottom:10px}
+.col{background:#eceff3;border-radius:14px;padding:10px;min-height:200px}
+.col h4{margin:2px 4px 10px;font-size:13.5px;display:flex;justify-content:space-between}
+.pcard{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid var(--bd)}
+.pcard b{display:block;font-size:14.5px;line-height:1.3;margin-bottom:6px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--mut);margin-top:3px}
+.hbar{display:grid;grid-template-columns:170px 1fr 44px;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.hbar .tr{height:14px;background:#eef0f3;border-radius:7px;overflow:hidden}
+.hbar .tr i{display:block;height:100%;border-radius:7px}
+.gap{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:10px 0;font-size:13.5px}
+.gap .pair{display:flex;flex-direction:column;gap:4px}
+.gap .pair div{height:12px;border-radius:6px}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:30px;background:#fff;border-radius:50%}
+.lg{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:6px 0}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.insight{border-left:4px solid var(--o);background:var(--ol);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.cluster{border:1px solid var(--bd);border-radius:14px;padding:14px;background:#fff}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--bd);margin-bottom:16px;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:10px 14px;font-weight:650;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--g)}
+.startup .logo{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;flex:none}
+.trl{display:flex;gap:3px}.trl i{width:14px;height:8px;border-radius:2px;background:#e3e6eb}.trl i.on{background:var(--g)}
+.lead{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bd);font-size:14px}
+.lead:last-child{border-bottom:0}
+.rank{width:26px;height:26px;border-radius:50%;background:#eef0f3;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px}
+.count{display:flex;gap:8px}
+.count div{background:rgba(255,255,255,.16);border-radius:10px;padding:6px 10px;text-align:center;min-width:56px}
+.count b{display:block;font-size:20px}
+.count span{font-size:11px;opacity:.85}
+.comment{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f1f4}
+.empty{text-align:center;padding:30px;color:var(--mut)}
+.tabbar{display:none}
+.hide-d{display:none}
+.mb{margin-bottom:18px}.mt{margin-top:18px}.mt0{margin-top:0}
+.pill-note{background:var(--bl);color:#2348a6;border-radius:10px;padding:10px 12px;font-size:13px}
+details.demo summary{cursor:pointer;font-weight:650;font-size:14px;margin-top:14px}
+footer.ft{text-align:center;color:var(--mut);font-size:12.5px;padding:24px 10px 100px}
+/* --- pictures & illustrations --- */
+.pic{position:relative;overflow:hidden;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;background:#dde3ea}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .deco{position:absolute;inset:0;width:100%;height:100%}
+.pic .mi{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+.pic .mi svg.i{width:44%;height:44%;min-width:26px;min-height:26px;stroke-width:1.6}
+.pic .mi{width:100%;height:100%}
+.thumbp{width:92px;height:92px;border-radius:12px}
+.banner{width:100%;height:220px;border-radius:14px;margin-bottom:14px}
+.banner .mi svg.i{width:90px;height:90px}
+/* --- challenge strip --- */
+.chstrip{background:linear-gradient(90deg,#2348a6,#5a3fc0);color:#fff}
+.chstrip .in2{max-width:1280px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:12px}
+.chstrip .lbl{font-size:11.5px;font-weight:800;letter-spacing:.7px;opacity:.85;white-space:nowrap}
+.chstrip .tp{font-weight:800;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chstrip .dl{font-size:13px;opacity:.9;white-space:nowrap}
+.cta{background:var(--o);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;box-shadow:0 3px 10px rgba(232,119,46,.45)}
+.cta:hover{filter:brightness(1.05)}
+.cta.huge{font-size:21px;padding:16px 26px;border-radius:14px}
+/* --- challenge board --- */
+.chhero{background:linear-gradient(120deg,#1f3f93,#2f5fd0 50%,#5a3fc0);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.chhero h1{color:#fff;font-size:42px;line-height:1.08;letter-spacing:-.8px;margin:8px 0 10px;max-width:820px}
+.chhero:after{content:"";position:absolute;right:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.07)}
+.chhero .row,.chhero>div{position:relative;z-index:2}
+.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}
+.bcol{border-radius:16px;padding:10px;min-height:260px}
+.bcol h4{margin:4px 4px 12px;font-size:14px;display:flex;align-items:center;gap:8px}
+.bcol h4 .n{margin-left:auto}
+.bcol .stp{width:24px;height:24px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.bcard{background:#fff;border-radius:12px;margin-bottom:10px;border:1px solid var(--bd);overflow:hidden;display:block;transition:.15s}
+.bcard:hover{box-shadow:0 4px 14px rgba(20,30,50,.08);transform:translateY(-1px)}
+.bcard .pic{width:100%;height:118px}
+.bcard .bb{padding:10px 12px}
+.bcard b{display:block;font-size:14.5px;line-height:1.3;margin-bottom:6px}
+.chk{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;border-radius:12px;padding:2px 8px}
+.chk.ok{background:var(--gl);color:var(--g2)}.chk.open{background:#fff4cc;color:#7a5a00}.chk.todo{background:#eef0f3;color:#5c6577}
+.poster{border:3px solid #f2b705;box-shadow:0 6px 22px rgba(242,183,5,.35)}
+.poster .pic{height:170px}
+.ribbon{position:absolute;top:10px;left:10px;z-index:3;background:#f2b705;color:#3d2e00;font-weight:800;font-size:12px;border-radius:8px;padding:4px 9px;display:inline-flex;gap:5px;align-items:center}
+.quote{font-style:italic;font-size:13.5px;border-left:3px solid #f2b705;padding-left:9px;margin:8px 0}
+/* --- feed & social --- */
+.feed{display:flex;flex-direction:column;gap:12px}
+.post{background:#fff;border:1px solid var(--bd);border-radius:var(--rad);padding:14px}
+.post .hd{display:flex;align-items:center;gap:10px;font-size:14px}
+.post .hd .xs{display:block}
+.post .emb{display:flex;gap:12px;margin-top:10px;border:1px solid var(--bd);border-radius:12px;padding:10px;background:#fafbfc}
+.post .emb h4{margin:2px 0 4px;font-size:15px;line-height:1.3}
+.post .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.act{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:#fff;border-radius:20px;padding:5px 12px;font-weight:650;font-size:13px;color:var(--ink)}
+.act.on{background:var(--gl);border-color:#b7d3c1;color:var(--g2)}
+.said{background:#f4f5f7;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px}
+.tag{display:inline-flex;align-items:center;border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:650;background:#eef0f3;color:#3b4456;margin:0 4px 4px 0}
+.tag.s{background:var(--gl);color:var(--g2)}.tag.i{background:var(--bl);color:#2348a6}.tag.m{background:#fff4cc;color:#7a5a00}
+.person{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bd)}
+.person:last-child{border-bottom:0}
+.fact{background:linear-gradient(135deg,#fff8e6,#fff);border:1px solid #f3e2b0}
+.fact .fh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:#8a6500;letter-spacing:.3px}
+.fact .ft{font-size:14px;margin:8px 0 6px}
+.fact .fw{font-size:12px;color:var(--mut)}
+.sol{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f1f4}
+.sol:last-child{border-bottom:0}
+.dot{position:absolute;top:-4px;right:-6px;background:var(--r);color:#fff;font-size:10.5px;font-weight:800;border-radius:10px;padding:1px 5px;min-width:16px;text-align:center}
+.hbtn{position:relative;color:#fff;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.14)}
+.hbtn svg.i{width:20px;height:20px}
+.chatwrap{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 260px);min-height:420px;border:1px solid var(--bd);border-radius:16px;overflow:hidden;background:#fff}
+.clist{border-right:1px solid var(--bd);overflow:auto}
+.citem{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #f0f1f4}
+.citem.on{background:var(--gl)}
+.citem .pv{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread{display:flex;flex-direction:column;min-width:0}
+.thread .th{padding:12px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px}
+.thread .msgs{background:#f8f9fb}
+.ovl{position:fixed;inset:0;background:rgba(20,26,38,.55);z-index:300;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+.ovl .card{max-width:640px;width:100%}
+.picker{display:flex;gap:8px;flex-wrap:wrap}
+.picker button{border:2px solid var(--bd);border-radius:12px;padding:0;background:#fff;width:76px;height:56px;overflow:hidden}
+.picker button.on{border-color:var(--o);box-shadow:0 0 0 3px var(--ol)}
+.picker .pic{width:100%;height:100%}
+.picker .pic .mi svg.i{width:26px;height:26px}
+.fab{display:none}
+@media (max-width:1020px){.side{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ nav.main{display:none}.brand small{display:none}
+ .wrap{padding:14px 12px 100px}
+ .g2,.g3,.g4{grid-template-columns:1fr}
+ h1{font-size:23px}
+ .hero{padding:20px 16px}
+ .thumb{width:64px;height:64px}
+ .hbar{grid-template-columns:110px 1fr 36px}
+ .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);z-index:60;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:650;color:var(--mut);padding:4px 0}
+ .tabbar a.on{color:var(--g)}
+ .tabbar a svg.i{width:23px;height:23px}
+ .tabbar a.plus span.c{width:46px;height:46px;border-radius:50%;background:var(--o);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-20px;box-shadow:0 4px 12px rgba(232,119,46,.4)}
+ .hide-m{display:none !important}.hide-d{display:block}
+ .proto{font-size:11px;padding:4px 8px}
+ .chat{height:380px}
+ .tracker .tstep span{font-size:10.5px}
+ .chstrip .in2{padding:7px 12px;gap:8px}.chstrip .lbl,.chstrip .dl{display:none}.chstrip .tp{font-size:13.5px}.cta{padding:7px 10px;font-size:13px}
+ .chhero{padding:22px 18px}.chhero h1{font-size:28px}.cta.huge{font-size:17px;padding:13px 18px;width:100%;justify-content:center}
+ .board{grid-template-columns:repeat(4,78vw);scroll-snap-type:x mandatory}.bcol{scroll-snap-align:start}
+ .chatwrap{grid-template-columns:1fr;height:auto;min-height:0}.chatwrap.inthread .clist{display:none}.chatwrap:not(.inthread) .thread{display:none}.thread .msgs{height:calc(100vh - 330px);min-height:300px}
+ .banner{height:170px}.thumbp{width:64px;height:64px}
+ .fab{display:flex;position:fixed;left:12px;right:12px;bottom:74px;z-index:55;justify-content:center}
+ .post .emb .pic{width:64px;height:64px}
+}
+</style>
+</head>
+<body>
+<div class="proto"><b>Concept prototype</b> · SkyShift student project (WU Vienna) · not the official VIE platform<span class="hide-m" id="protomode"> · demo data only</span></div>
+<header class="top"><div class="topin">
+ <a class="brand" href="#/"><span class="logo" id="logo"></span><span>VIE Innovate<small>Concept · powered-by-NOSCO mock</small></span></a>
+ <nav class="main" id="nav"></nav>
+ <div class="tright"><button class="langbtn" data-act="lang" id="langbtn">EN</button><a class="hbtn" href="#/messages" id="msgbtn" aria-label="Messages"></a><a href="#/me" id="meav"></a></div>
+</div></header>
+<div id="chstrip"></div>
+<main class="wrap" id="app"></main>
+<div id="ovl"></div>
+<footer class="ft" id="ft"></footer>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="toast" id="toast"></div>
+<script>
+const ICONS=/*__ICONS__*/{};
+function ic(n,c){const s=ICONS[n]||'';return s.replace('<svg','<svg class="i'+(c?' '+c:'')+'"');}
+/*__REDUCER__*/
+/* ---------- storage: shared server (Netlify Function + Blobs) or, as fallback, this browser ---------- */
+const LSK='vie-innovate-v2',LSME='vie-innovate-me',LSPREF='vie-innovate-pref',LSIMG='vie-innovate-img';
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+const pref=lsGet(LSPREF,{});
+let R=emptyState();            // shared state (server or local)
+const API={remote:false,ready:false,busy:0};
+let ME=lsGet(LSME,null);
+const S={lang:pref.lang||'de',wiz:{step:1,path:[]},chat:[],chatStage:0,chatData:{},filters:{tab:'all',status:'all',sort:'new',q:''},stage:'all',hubTab:'analytics',screened:false,draft:{},feed:'all',factIx:Math.floor(Math.random()*1000),q:'',pic:null};
+async function apiInit(){
+ try{const r=await fetch('api/state',{cache:'no-store'});const ct=r.headers.get('content-type')||'';
+  if(r.ok&&ct.includes('json')){const j=await r.json();if(j.state){R=j.state;API.remote=true}}}catch(e){}
+ if(!API.remote){R=lsGet(LSK,null)||emptyState()}
+ API.ready=true}
+function saveLocal(){if(!API.remote&&!lsSet(LSK,R))toast(S.lang==='de'?'Browser-Speicher voll':'Browser storage full')}
+async function act(a){
+ try{R=applyAction(JSON.parse(JSON.stringify(R)),a)}catch(e){toast((S.lang==='de'?'Nicht gespeichert: ':'Not saved: ')+e.message);return false}
+ if(!API.remote){saveLocal();return true}
+ API.busy++;
+ try{const r=await fetch('api/action',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:a})});const j=await r.json();
+  if(j.state){R=j.state;liveRender()}else toast((S.lang==='de'?'Nicht gespeichert: ':'Not saved: ')+(j.error||r.status))}
+ catch(e){toast(S.lang==='de'?'Keine Verbindung – bitte erneut versuchen':'No connection – please try again')}
+ finally{API.busy--}
+ return true}
+async function poll(){if(!API.remote||document.hidden||API.busy)return;
+ try{const r=await fetch('api/state?v='+R.v,{cache:'no-store'});const j=await r.json();if(j.state&&!API.busy){R=j.state;liveRender()}}catch(e){}}
+let lastPoll=0;setInterval(()=>{const fast=(location.hash||'').startsWith('#/messages');if(Date.now()-lastPoll>(fast?3500:15000)){lastPoll=Date.now();poll()}},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastPoll=0}});
+/* re-render after new data without destroying what someone is typing */
+function liveRender(){updateHeader();const ae=document.activeElement;const typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&(ae.value||'').length>0;
+ const r=route().parts[0];if(r==='messages'){renderMessagesLive();return}
+ if(typing||r==='submit'||document.getElementById('ovl').innerHTML)return;const y=window.scrollY;render();window.scrollTo(0,y)}
+/* images: resized in the browser, then stored on the server (or locally) */
+function readImg(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=1000,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c)};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+async function uploadImg(file){const c=await readImg(file);
+ if(API.remote){const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.78));const r=await fetch('api/img',{method:'POST',headers:{'content-type':'image/jpeg'},body:blob});const j=await r.json();if(!j.id)throw new Error(j.error||'upload');return j.id}
+ const url=c.toDataURL('image/jpeg',.6);const m=lsGet(LSIMG,{});const id='im'+Date.now().toString(36);m[id]=url;if(!lsSet(LSIMG,m))throw new Error('storage');return id}
+function imgURL(id){if(!id)return '';if(API.remote)return 'api/img/'+id;return (lsGet(LSIMG,{})[id])||''}
+const T={de:{
+home:'Start',channels:'Kanäle',ideas:'Alle Ideen',challenge:'Challenge',users:'Community',hub:'Hub-Dashboard',submit:'Einreichen',profile:'Profil',
+hello:'Servus, Alex!',heroSub:'Was willst du heute verbessern? Beantworte 2–3 Fragen, wir leiten dich an die richtige Stelle.',
+q1:'Was hast du?',q1a:'Ein Problem oder Ärgernis',q1ad:'Ohne fertige Lösung – 1–2 Sätze genügen (Problem Box)',q1b:'Eine Idee mit Lösungsvorschlag',q1bd:'Du weißt schon, wie es besser gehen könnte',
+q2:'Wie groß ist die Idee?',q2a:'Kleine Verbesserung vor Ort',q2ad:'z. B. Schild, Werkzeug, Reparatur, Markierung',q2b:'Neue Technologie, neuer Prozess oder bereichsübergreifend',q2bd:'Braucht Abklärung, Partner oder einen Pilot',
+q3:'Passt sie zur aktuellen Challenge?',q3a:'Ja, sie macht das Vorfeld sicherer oder entlastet',q3b:'Nein, anderes Thema',
+route:'Empfohlener Weg',back:'Zurück',restart:'Neu starten',unsure:'Unsicher? Frag den KI-Schreibhelfer',
+toBV:'Das passt ins Betriebliche Vorschlagswesen (BV)',toBVd:'Kleine Verbesserungen werden im BV schnell und unkompliziert geprüft und prämiert.',goBV:'Zum BV-Formular',
+toPB:'Ab in die Problem Box',toPBd:'Du brauchst keine Lösung. Beschreibe kurz, was nervt – das Hub-Team und die Community kümmern sich um Lösungen.',goPB:'Problem melden',
+toCH:'Reiche bei der Challenge ein',toCHd:'Deine Idee zählt für die Bereichs-Rangliste der aktuellen Challenge.',goCH:'Zur Challenge-Einreichung',
+toID:'Reiche in der Ideen-Sammlung ein',toIDd:'Mit einer strukturierten Vorlage, damit das Hub-Team deine Idee schnell bewerten kann.',goID:'Idee einreichen',
+active:'Aktive Challenge',daysLeft:'Tage',hours:'Std.',ends:'Endet am',leader:'Bereichs-Rangliste',catchup:'Aufhol-Bonus aktiv',
+yourIdeas:'Deine Ideen',latest:'Neueste Ideen',all:'Alle',pbox:'Problem Box',chIdeas:'Ideen',ch:'Challenge',
+st_submitted:'Eingereicht',st_screening:'Screening',st_backlog:'Backlog',st_poc:'PoC / Pilot',st_implemented:'Umgesetzt',st_declined:'Nicht weiterverfolgt',
+search:'Suchen…',sortNew:'Neueste',sortTop:'Meiste Stimmen',status:'Status',
+chanIdeas:'Ideen-Sammlung',chanIdeasD:'Zentrale Sammlung von Ideen, Problemen und Challenge-Beiträgen aller Mitarbeitenden.',
+chanSU:'Startup Database',chanSUD:'Startups und Innovationspartner – gepflegt vom Hub-Team und den Ambassadors, verknüpft mit internen Ideen.',
+chanPR:'Innovationsprojekte',chanPRD:'Transparente Pipeline aller PoCs und Umsetzungen des Digital Innovation Hub.',
+members:'Mitglieder',ideasN:'Ideen',entries:'Einträge',projects:'Projekte',open:'Öffnen',
+pbTitle:'Problem Box',pbSub:'Was nervt dich bei der Arbeit? 1–2 Sätze reichen. Keine Lösung nötig.',pbPh:'z. B. Die Gepäckwagen stauen sich abends am Gate C, wir verlieren jedes Mal 10 Minuten.',
+where:'Wo / welcher Bereich?',photo:'Foto (optional)',anon:'Anonym einreichen',send:'Absenden',
+demoT:'Freiwillige Angaben für die Auswertung',demoD:'Hilft dem Hub zu sehen, wer erreicht wird und wo Hürden sind. Freiwillig, nur anonymisiert ausgewertet.',
+gender:'Geschlecht',gF:'weiblich',gM:'männlich',gD:'divers',gN:'keine Angabe',work:'Arbeitsmodell',wFT:'Vollzeit',wPT:'Teilzeit',wSH:'Schichtdienst',place:'Arbeitsplatz',pDesk:'Schreibtisch / PC',pNon:'Ohne festen PC (z. B. Vorfeld)',bu:'Bereich',
+fTitle:'Titel',fProblem:'Problem / Ausgangslage',fSolution:'Lösungsvorschlag',fArea:'Betroffener Prozess / Ort',fBenefit:'Nutzen',fFeas:'Umsetzbarkeit',fDept:'Fachbereiche markieren (@)',fDeptD:'Tippe @ im Text oder wähle hier. Die Leitung wird benachrichtigt.',
+b_time:'Zeit / Effizienz',b_cost:'Kosten',b_safety:'Sicherheit & Gesundheit',b_ease:'Leichteres Arbeiten',b_pax:'Passagier-Erlebnis',b_green:'Nachhaltigkeit',
+feasE:'Einfach – mit wenig Aufwand',feasM:'Mittel – braucht Abklärung',feasC:'Komplex – Pilot / Partner nötig',
+docProg:'Dein Fortschritt',ms1:'Problem beschrieben',ms2:'Lösung skizziert',ms3:'Nutzen gewählt',ms4:'Umsetzbarkeit',ms5:'Fachbereich markiert',ms6:'Titel klar (≥ 4 Wörter)',
+lvl1:'Funke',lvl2:'Entwurf',lvl3:'Bereit fürs Screening',
+dup:'Ähnliche Ideen (KI-Check)',dupNone:'Keine ähnlichen Ideen gefunden – sieht neu aus!',dupHint:'Vielleicht unterstützt du lieber eine bestehende Idee?',
+aiTitle:'KI-Schreibhelfer',aiSub:'Erzähl einfach, was dich stört – ich mache daraus einen klaren Eintrag.',aiPh:'Schreib frei heraus…',aiFill:'Formular ausfüllen',
+aiHello:'Hallo! Was ist dir bei der Arbeit aufgefallen? Schreib es so, wie du es einem Kollegen erzählen würdest.',
+aiQ2:'Danke! Wann oder wie oft passiert das, und was sind die Folgen (Zeit, Kosten, Sicherheit, Stress)?',
+aiQ3:'Verstehe. Hast du schon eine Idee, wie man es lösen könnte? Wenn nicht, schreib einfach „nein“.',
+aiDone:'Super, ich habe einen Entwurf erstellt und ins Formular übernommen. Schau ihn dir an und passe an, was nicht stimmt.',
+aiNote:'Simuliert in diesem Prototyp. Im Echtbetrieb: Sprachmodell über NOSCO.',
+submitIdea:'Idee einreichen',submitCh:'Challenge-Beitrag einreichen',submitBV:'BV-Vorschlag einreichen',bvTitle:'Betriebliches Vorschlagswesen (BV)',bvSub:'Für kleine, konkrete Verbesserungen. Wird im BV geprüft – nicht in NOSCO.',
+thanksPB:'Danke! Dein Problem ist in der Problem Box.',thanksID:'Danke! Deine Idee ist eingereicht. Du siehst den Status jederzeit hier.',thanksBV:'Danke! Dein Vorschlag wurde ans BV übergeben.',notified:'Benachrichtigt',
+like:'Unterstützen',comments:'Kommentare',addC:'Kommentar schreiben…',post:'Posten',statusT:'Status',linkedSU:'Verknüpfte Startups',similar:'Ähnliche Ideen',feedback:'Rückmeldung des Hub-Teams',by:'von',on:'am',
+tr1:'Eingereicht',tr2:'Screening',tr3:'Backlog',tr4:'PoC / Pilot',tr5:'Umgesetzt',
+trl:'Reifegrad (TRL)',contact:'Kontakt',sc_scouted:'Gescoutet',sc_contacted:'Im Gespräch',sc_pilot:'Im Pilot',pitch:'Pitch-Deck',addSU:'Startup anlegen (nur Hub)',linkedIdeas:'Verknüpfte Ideen',field:'Technologiefeld',
+stages:['Sourcing der Idee','Scoping & Projektdefinition','Feasibility Check','Entscheidung & Finanzierung','PoC / Pilot','Rollout','Abgeschlossen'],
+owner:'Verantwortlich',next:'Nächster Meilenstein',
+anaT:'Analysen',aiT:'KI-Vorscreening',k1:'Einreichungen (12 Monate)',k2:'Anteil ohne festen PC',k3:'Anteil Frauen',k4:'Feedback in ≤ 7 Tagen',byBU:'Einreichungen nach Bereich',gapT:'Teilnahme vs. Belegschaft',gapD:'Wer reicht ein – im Vergleich zum Anteil an der Belegschaft',wf:'Belegschaft',subm:'Einreichungen',routeMix:'Eingangswege',trend:'Einreichungen pro Monat',barT:'Hürden & empfohlene Nudges',synth:'Synthetische Demodaten',
+runAI:'Vorscreening starten',running:'Analysiere Ideen…',clusters:'Themen-Cluster',dups:'Mögliche Duplikate',triage:'Triage-Vorschläge',sim:'Ähnlichkeit',merge:'Zusammenführen',keep:'Getrennt lassen',suggest:'Vorschlag',conf:'Sicherheit',
+aiExplain:'Läuft live im Browser: Textähnlichkeit (TF-IDF, Kosinus) über alle Ideen, Gruppierung ab einer Schwelle, Duplikat-Hinweis ab 40 % Ähnlichkeit.',
+points:'Punkte',badges:'Abzeichen',received:'Stimmen erhalten',bd1:'Erste Idee',bd2:'Problem-Spürnase',bd3:'10 Stimmen',bd4:'Im Pilot',bd5:'Challenge-Teilnahme',bd6:'Umgesetzt',
+chT:'Sicher & entlastet am Vorfeld',chD:'Wie machen wir Arbeit am Vorfeld sicherer und körperlich leichter? Gesucht: Ideen von allen – besonders von den Menschen draußen.',
+rules:'Spielregeln',r1:'Bewertung nach 4 veröffentlichten Kriterien: Neuheit, Machbarkeit, Relevanz, Konkretheit.',r2:'Erstes Screening anonym – Name und Bereich sind verborgen.',r3:'Bereiche mit weniger Punkten erhalten einen Aufhol-Bonus (×1,5), damit niemand früh aufgibt.',r4:'Gewinnerteams: Frühstück mit dem Vorstand, Porträt im Intranet, Zeit fürs Pilotprojekt.',
+pts:'Punkte',ideasIn:'Beiträge',subNow:'Jetzt einreichen',crit:'Kriterien',
+footer:'Konzept-Prototyp von SkyShift (Clara, Shivank, Mariella) · WU Wien 2026 · nicht die offizielle Plattform · keine echten Personendaten',
+dash:'Hub-Ansicht',seeAll:'Alle ansehen',mine:'Meine Einreichungen',none:'Noch nichts hier.',
+newest:'Neueste Einreichungen',reset:'Demo zurücksetzen',resetOk:'Demo zurückgesetzt',
+community:'Community',messages:'Nachrichten',me:'Ich',
+chLbl:'AKTIVE CHALLENGE',chLeft:'noch {d} Tage',subNowCTA:'Jetzt Idee einreichen!',subNowBig:'Reiche jetzt deine Idee ein!',
+curProj:'Aktuelle Projekte der Challenge',curProjD:'So weit sind die Ideen aus der Challenge. Klick auf eine Karte für Details.',
+bs_idea:'Ideenphase',bs_feas:'Machbarkeitsprüfung (Recht, IT …)',bs_poc:'PoC',bs_done:'Umgesetzt',
+ck_legal:'Recht',ck_it:'IT',ck_safety:'Arbeitssicherheit',ck_buy:'Einkauf',
+poster:'Posterchild',posterD:'Vorbild aus der Challenge',
+feed:'Was gibt’s Neues',feedAll:'Alle',feedMine:'Meine Kontakte',feedEmpty:'Noch keine Aktivität deiner Kontakte. Vernetze dich mit Kolleg·innen!',
+ev_idea:'hat eine Idee eingereicht',ev_problem:'hat ein Problem gemeldet',ev_challenge:'hat bei der Challenge eingereicht',ev_comment:'hat kommentiert',ev_solution:'hat eine Lösung vorgeschlagen',ev_connect:'ist jetzt vernetzt mit',ev_join:'ist neu in der Community',ev_status:'ist jetzt in Phase',ev_anon:'Jemand',
+solutions:'Lösungsvorschläge der Community',solPh:'Wie könnte man das lösen? Dein Vorschlag …',solPost:'Lösung vorschlagen',solNone:'Noch keine Lösung. Hast du eine Idee?',solOk:'Danke! Dein Lösungsvorschlag ist online.',
+connect:'Vernetzen',connected:'Vernetzt',message:'Nachricht',suggest2:'Leute, die zu dir passen',why_help:'kann dir helfen bei',why_int:'interessiert sich für dein Thema',why_both:'ihr interessiert euch beide für',why_bu:'gleicher Bereich',
+skills:'Kann helfen bei',interests:'Interessiert an',bio:'Über mich',contacts:'Kontakte',editP:'Profil bearbeiten',switchP:'Profil wechseln',
+welcome:'Willkommen bei VIE Innovate!',welcomeD:'Lege kurz dein Profil an. So finden dich Kolleg·innen mit passenden Themen – und du siehst, wer dir weiterhelfen kann.',pName:'Name',pRole:'Funktion / Rolle',pSave:'Profil speichern',pCreate:'Profil anlegen',orDemo:'Oder erst mal umsehen mit einem Demo-Profil:',useDemo:'Als Demo-Profil fortfahren',pickTags:'bis zu 6 wählen',
+searchPeople:'Personen, Themen, Bereiche suchen …',allPeople:'Alle Personen',
+noMsgs:'Noch keine Unterhaltungen. Öffne ein Profil und klick auf „Nachricht“.',msgPh:'Nachricht schreiben …',newMsg:'Neue Nachricht an …',msgNote:'Prototyp ohne echte Anmeldung: Nachrichten sind nicht privat. Bitte keine vertraulichen Inhalte.',pickChat:'Wähle eine Unterhaltung.',startTalk:'Schreib die erste Nachricht.',
+fact:'WUSSTEST DU?',factNext:'Nächster Fakt',
+picT:'Bild zur Idee',picD:'Lade ein Foto hoch oder wähle eine Illustration – Bilder machen Ideen schneller greifbar.',picUp:'Foto hochladen',picAuto:'Automatisch',uploading:'Bild wird hochgeladen …',upFail:'Bild konnte nicht hochgeladen werden',
+modeShared:' · gemeinsame Demo-Datenbank: Einträge sind für alle sichtbar',modeLocal:' · Offline-Modus: Daten nur in diesem Browser',
+helloN:'Servus, {n}!',bd7:'Lösungsfinder·in',hubM:'Hub-Dashboard öffnen',
+note7:'Erste Rückmeldung garantiert in 7 Tagen',tagged:'Markierte Fachbereiche',filterAll:'Alle Status'
+},en:{
+home:'Home',channels:'Channels',ideas:'All ideas',challenge:'Challenge',users:'Community',hub:'Hub dashboard',submit:'Submit',profile:'Profile',
+hello:'Hi Alex!',heroSub:'What would you like to improve today? Answer 2–3 questions and we route you to the right place.',
+q1:'What do you have?',q1a:'A problem or frustration',q1ad:'No solution needed – 1–2 sentences are enough (Problem Box)',q1b:'An idea with a proposed solution',q1bd:'You already know how it could work better',
+q2:'How big is the idea?',q2a:'A small fix on site',q2ad:'e.g. a sign, tool, repair, marking',q2b:'New technology, new process or cross-department',q2bd:'Needs clarification, partners or a pilot',
+q3:'Does it fit the current challenge?',q3a:'Yes, it makes the apron safer or reduces strain',q3b:'No, a different topic',
+route:'Recommended route',back:'Back',restart:'Start over',unsure:'Not sure? Ask the AI writing helper',
+toBV:'This belongs in the suggestion scheme (BV)',toBVd:'Small improvements are reviewed and rewarded quickly in the BV.',goBV:'Go to BV form',
+toPB:'Drop it in the Problem Box',toPBd:'You don\'t need a solution. Describe briefly what bothers you – the Hub team and community look for solutions.',goPB:'Report a problem',
+toCH:'Submit to the challenge',toCHd:'Your idea counts towards your unit\'s ranking in the current challenge.',goCH:'Go to challenge entry',
+toID:'Submit to the Idea Collection',toIDd:'With a structured template, so the Hub team can assess your idea quickly.',goID:'Submit idea',
+active:'Active challenge',daysLeft:'days',hours:'hrs',ends:'Ends on',leader:'Unit ranking',catchup:'Catch-up bonus active',
+yourIdeas:'Your ideas',latest:'Latest ideas',all:'All',pbox:'Problem Box',chIdeas:'Ideas',ch:'Challenge',
+st_submitted:'Submitted',st_screening:'Screening',st_backlog:'Backlog',st_poc:'PoC / Pilot',st_implemented:'Implemented',st_declined:'Not pursued',
+search:'Search…',sortNew:'Newest',sortTop:'Most votes',status:'Status',
+chanIdeas:'Idea Collection',chanIdeasD:'Central collection of ideas, problems and challenge entries from all employees.',
+chanSU:'Startup Database',chanSUD:'Startups and innovation partners – maintained by the Hub team and ambassadors, linked to internal ideas.',
+chanPR:'Innovation Projects',chanPRD:'Transparent pipeline of all PoCs and implementations of the Digital Innovation Hub.',
+members:'Members',ideasN:'Ideas',entries:'Entries',projects:'Projects',open:'Open',
+pbTitle:'Problem Box',pbSub:'What bothers you at work? 1–2 sentences are enough. No solution needed.',pbPh:'e.g. Baggage carts pile up at gate C in the evening; we lose 10 minutes every time.',
+where:'Where / which area?',photo:'Photo (optional)',anon:'Submit anonymously',send:'Send',
+demoT:'Optional details for analysis',demoD:'Helps the Hub see who is reached and where barriers are. Voluntary, analysed anonymously only.',
+gender:'Gender',gF:'female',gM:'male',gD:'diverse',gN:'prefer not to say',work:'Work pattern',wFT:'Full-time',wPT:'Part-time',wSH:'Shift work',place:'Workplace',pDesk:'Desk / PC',pNon:'No fixed PC (e.g. apron)',bu:'Unit',
+fTitle:'Title',fProblem:'Problem / situation',fSolution:'Proposed solution',fArea:'Affected process / location',fBenefit:'Benefit',fFeas:'Feasibility',fDept:'Tag departments (@)',fDeptD:'Type @ in the text or pick here. The department lead gets notified.',
+b_time:'Time / efficiency',b_cost:'Cost',b_safety:'Safety & health',b_ease:'Easier work',b_pax:'Passenger experience',b_green:'Sustainability',
+feasE:'Easy – little effort',feasM:'Medium – needs clarification',feasC:'Complex – pilot / partner needed',
+docProg:'Your progress',ms1:'Problem described',ms2:'Solution sketched',ms3:'Benefit chosen',ms4:'Feasibility',ms5:'Department tagged',ms6:'Clear title (≥ 4 words)',
+lvl1:'Spark',lvl2:'Draft',lvl3:'Ready for screening',
+dup:'Similar ideas (AI check)',dupNone:'No similar ideas found – looks new!',dupHint:'Maybe support an existing idea instead?',
+aiTitle:'AI writing helper',aiSub:'Just tell me what bothers you – I\'ll turn it into a clear entry.',aiPh:'Write freely…',aiFill:'Fill in the form',
+aiHello:'Hi! What did you notice at work? Write it the way you\'d tell a colleague.',
+aiQ2:'Thanks! When or how often does it happen, and what are the consequences (time, cost, safety, stress)?',
+aiQ3:'Got it. Do you already have an idea how to solve it? If not, just write "no".',
+aiDone:'Great, I created a draft and put it into the form. Check it and change anything that isn\'t right.',
+aiNote:'Simulated in this prototype. In production: a language model via NOSCO.',
+submitIdea:'Submit idea',submitCh:'Submit challenge entry',submitBV:'Submit BV suggestion',bvTitle:'Company suggestion scheme (BV)',bvSub:'For small, concrete improvements. Reviewed in the BV – not in NOSCO.',
+thanksPB:'Thanks! Your problem is in the Problem Box.',thanksID:'Thanks! Your idea is submitted. You can see its status here at any time.',thanksBV:'Thanks! Your suggestion was passed to the BV.',notified:'Notified',
+like:'Support',comments:'Comments',addC:'Write a comment…',post:'Post',statusT:'Status',linkedSU:'Linked startups',similar:'Similar ideas',feedback:'Feedback from the Hub team',by:'by',on:'on',
+tr1:'Submitted',tr2:'Screening',tr3:'Backlog',tr4:'PoC / Pilot',tr5:'Implemented',
+trl:'Maturity (TRL)',contact:'Contact',sc_scouted:'Scouted',sc_contacted:'In talks',sc_pilot:'In pilot',pitch:'Pitch deck',addSU:'Add startup (Hub only)',linkedIdeas:'Linked ideas',field:'Technology field',
+stages:['Idea sourcing','Scoping & project definition','Feasibility check','Decision & funding','PoC / Pilot','Rollout','Completed'],
+owner:'Owner',next:'Next milestone',
+anaT:'Analytics',aiT:'AI pre-screening',k1:'Submissions (12 months)',k2:'Share without fixed PC',k3:'Share women',k4:'Feedback within 7 days',byBU:'Submissions by unit',gapT:'Participation vs. workforce',gapD:'Who submits – compared with their share of the workforce',wf:'Workforce',subm:'Submissions',routeMix:'Entry routes',trend:'Submissions per month',barT:'Barriers & suggested nudges',synth:'Synthetic demo data',
+runAI:'Run pre-screening',running:'Analysing ideas…',clusters:'Topic clusters',dups:'Possible duplicates',triage:'Triage suggestions',sim:'Similarity',merge:'Merge',keep:'Keep separate',suggest:'Suggestion',conf:'Confidence',
+aiExplain:'Runs live in the browser: text similarity (TF-IDF, cosine) across all ideas, grouping above a threshold, duplicate flag from 40% similarity.',
+points:'Points',badges:'Badges',received:'Votes received',bd1:'First idea',bd2:'Problem spotter',bd3:'10 votes',bd4:'In pilot',bd5:'Challenge entry',bd6:'Implemented',
+chT:'Safe & less strain on the apron',chD:'How can we make work on the apron safer and physically lighter? Ideas wanted from everyone – especially the people outside.',
+rules:'Rules',r1:'Judged on 4 published criteria: novelty, workability, relevance, specificity.',r2:'First screening is anonymous – name and unit are hidden.',r3:'Units with fewer points get a catch-up bonus (×1.5), so nobody gives up early.',r4:'Winning teams: breakfast with the board, portrait on the intranet, time for the pilot.',
+pts:'points',ideasIn:'entries',subNow:'Submit now',crit:'Criteria',
+footer:'Concept prototype by SkyShift (Clara, Shivank, Mariella) · WU Vienna 2026 · not the official platform · no real personal data',
+dash:'Hub view',seeAll:'See all',mine:'My submissions',none:'Nothing here yet.',
+newest:'Latest submissions',reset:'Reset demo',resetOk:'Demo reset',
+community:'Community',messages:'Messages',me:'Me',
+chLbl:'ACTIVE CHALLENGE',chLeft:'{d} days left',subNowCTA:'Submit your idea now!',subNowBig:'Submit your idea now!',
+curProj:'Current challenge projects',curProjD:'How far the challenge ideas have come. Click a card for details.',
+bs_idea:'Idea stage',bs_feas:'Feasibility check (legal, IT …)',bs_poc:'PoC',bs_done:'Done',
+ck_legal:'Legal',ck_it:'IT',ck_safety:'Safety',ck_buy:'Procurement',
+poster:'Posterchild',posterD:'A role model from the challenge',
+feed:'What’s new',feedAll:'All',feedMine:'My contacts',feedEmpty:'No activity from your contacts yet. Connect with colleagues!',
+ev_idea:'submitted an idea',ev_problem:'reported a problem',ev_challenge:'entered the challenge',ev_comment:'commented',ev_solution:'proposed a solution',ev_connect:'is now connected with',ev_join:'joined the community',ev_status:'is now in stage',ev_anon:'Someone',
+solutions:'Solutions from the community',solPh:'How could this be solved? Your proposal …',solPost:'Propose solution',solNone:'No solution yet. Do you have an idea?',solOk:'Thanks! Your solution is online.',
+connect:'Connect',connected:'Connected',message:'Message',suggest2:'People who match you',why_help:'can help you with',why_int:'is interested in your topic',why_both:'you are both interested in',why_bu:'same unit',
+skills:'Can help with',interests:'Interested in',bio:'About me',contacts:'Contacts',editP:'Edit profile',switchP:'Switch profile',
+welcome:'Welcome to VIE Innovate!',welcomeD:'Create your profile in a minute. Colleagues with matching topics can find you – and you see who can help you.',pName:'Name',pRole:'Job / role',pSave:'Save profile',pCreate:'Create profile',orDemo:'Or just look around with a demo profile:',useDemo:'Continue with demo profile',pickTags:'pick up to 6',
+searchPeople:'Search people, topics, units …',allPeople:'All people',
+noMsgs:'No conversations yet. Open a profile and click “Message”.',msgPh:'Write a message …',newMsg:'New message to …',msgNote:'Prototype without real login: messages are not private. Please share nothing confidential.',pickChat:'Pick a conversation.',startTalk:'Write the first message.',
+fact:'DID YOU KNOW?',factNext:'Next fact',
+picT:'Picture for your idea',picD:'Upload a photo or pick an illustration – pictures make ideas easier to grasp.',picUp:'Upload photo',picAuto:'Automatic',uploading:'Uploading picture …',upFail:'Picture could not be uploaded',
+modeShared:' · shared demo database: entries are visible to everyone',modeLocal:' · offline mode: data stays in this browser',
+helloN:'Hi {n}!',bd7:'Solution finder',hubM:'Open Hub dashboard',
+note7:'First feedback guaranteed within 7 days',tagged:'Tagged departments',filterAll:'All statuses'
+}};
+function t(k){return (T[S.lang]&&T[S.lang][k]!==undefined)?T[S.lang][k]:k}
+function L(o){return o&&typeof o==='object'?(o[S.lang]||o.de||o.en):(o||'')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const BUS=[{id:'ops',de:'Airside Operations',en:'Airside Operations'},{id:'gh',de:'Ground Handling',en:'Ground Handling'},{id:'sec',de:'Sicherheit',en:'Security'},{id:'tech',de:'Technische Services',en:'Technical Services'},{id:'it',de:'IT',en:'IT'},{id:'cln',de:'Reinigung',en:'Cleaning'},{id:'term',de:'Terminal & Passagiere',en:'Terminal & Passengers'},{id:'cargo',de:'Cargo',en:'Cargo'},{id:'hr',de:'HR',en:'HR'},{id:'strat',de:'Strategie & Einkauf',en:'Strategy & Procurement'},{id:'hub',de:'Innovation Hub',en:'Innovation Hub'}];
+function bu(id){const b=BUS.find(x=>x.id===id);return b?L(b):id}
+const DEPTS=[{k:'IT',de:'IT – Infrastruktur & Security',en:'IT – infrastructure & security'},{k:'Einkauf',de:'Zentraler Einkauf',en:'Central procurement'},{k:'Arbeitssicherheit',de:'Prävention & Arbeitssicherheit',en:'Prevention & occupational safety'},{k:'Technik',de:'Technische Services',en:'Technical Services'},{k:'Handling',de:'Ground Handling',en:'Ground Handling'},{k:'Recht',de:'Recht & Compliance',en:'Legal & compliance'},{k:'Kommunikation',de:'Unternehmenskommunikation',en:'Corporate communications'}];
+const COLORS=['#2d6a43','#e8772e','#2f5fd0','#8e44ad','#c0392b','#16a085','#d35400','#34495e','#b7950b','#7f8c8d'];
+const TAGS=[['robot','Robotik','Robotics'],['ai','KI & Daten','AI & data'],['sensor','Sensorik','Sensors'],['ergo','Ergonomie','Ergonomics'],['safety','Arbeitssicherheit','Occupational safety'],['green','Nachhaltigkeit','Sustainability'],['pax','Passagier-Erlebnis','Passenger experience'],['lean','Prozesse & Lean','Processes & lean'],['apps','Apps & Digitales','Apps & digital'],['buy','Einkauf','Procurement'],['legal','Recht & Datenschutz','Legal & privacy'],['comms','Kommunikation','Communication'],['maint','Wartung & Technik','Maintenance & engineering'],['bags','Gepäck & Beladung','Baggage & loading'],['winter','Winterdienst','Winter services'],['train','Schulung & Wissen','Training & knowledge']];
+function tagL(k){const x=TAGS.find(t=>t[0]===k);return x?(S.lang==='de'?x[1]:x[2]):k}
+const USERS=[
+{id:'u0',name:'Alex Muster',bu:'gh',role:{de:'Ramp Agent',en:'Ramp agent'},desk:false,skills:['bags'],interests:['ergo','robot'],bio:{de:'Seit 6 Jahren auf der Rampe. Mich interessiert alles, was das Heben leichter macht.',en:'Six years on the ramp. Interested in anything that makes lifting easier.'}},
+{id:'u1',name:'Lena Huber',bu:'gh',role:{de:'Teamleiterin Beladung',en:'Loading team lead'},desk:false,skills:['bags','lean'],interests:['ergo','safety'],bio:{de:'Ich leite ein Beladeteam mit 14 Leuten. Rücken schonen ist bei uns Thema Nr. 1.',en:'I lead a loading team of 14. Protecting our backs is topic no. 1.'}},
+{id:'u2',name:'Markus Gruber',bu:'tech',role:{de:'Techniker Vorfeld',en:'Apron technician'},desk:false,skills:['maint','sensor'],interests:['robot','safety'],bio:{de:'Ich repariere, was am Vorfeld kaputtgeht – und baue gern Prototypen.',en:'I fix what breaks on the apron – and like building prototypes.'}},
+{id:'u3',name:'Aylin Demir',bu:'cln',role:{de:'Objektleiterin Reinigung',en:'Cleaning site manager'},desk:false,skills:['train','lean'],interests:['apps','robot'],bio:{de:'Verantwortlich für 120 Reinigungskräfte in Terminal 3.',en:'Responsible for 120 cleaning staff in Terminal 3.'}},
+{id:'u4',name:'Thomas Berger',bu:'sec',role:{de:'Sicherheitskontrolle',en:'Security screening'},desk:false,skills:['safety'],interests:['ai','pax'],bio:{de:'Schichtdienst an der Sicherheitskontrolle.',en:'Shift work at security screening.'}},
+{id:'u5',name:'Sara Novak',bu:'it',role:{de:'IT-Architektin',en:'IT architect'},desk:true,skills:['apps','ai','legal'],interests:['sensor','robot'],bio:{de:'Ich helfe gern, wenn eine Idee IT braucht – lieber früh als spät fragen!',en:'Happy to help when an idea needs IT – better ask early than late!'}},
+{id:'u6',name:'Jonas Wagner',bu:'hub',role:{de:'Innovationsmanager',en:'Innovation manager'},desk:true,skills:['lean','buy','comms'],interests:['ai','robot','green'],bio:{de:'Digital Innovation Hub. Ich bringe Ideen mit Fachbereichen und Startups zusammen.',en:'Digital Innovation Hub. I connect ideas with departments and startups.'}},
+{id:'u7',name:'Petra Steiner',bu:'ops',role:{de:'Airside Service Maintenance',en:'Airside service maintenance'},desk:false,skills:['maint','robot'],interests:['green','sensor'],bio:{de:'Ich teste gern neue Technik draußen – Mähroboter, Markierungsroboter …',en:'I like testing new tech outside – mowing robots, marking robots …'}},
+{id:'u8',name:'Daniel Kovacs',bu:'cargo',role:{de:'Schichtleiter Cargo',en:'Cargo shift lead'},desk:false,skills:['bags','apps'],interests:['lean'],bio:{de:'Cargo-Halle, Nachtschicht. Zu viel Papier, zu wenig Zeit.',en:'Cargo hall, night shift. Too much paper, too little time.'}},
+{id:'u9',name:'Eva Hofer',bu:'term',role:{de:'Passenger Services',en:'Passenger services'},desk:true,skills:['pax','comms'],interests:['apps','ai'],bio:{de:'Ich spreche fünf Sprachen und kenne die Fragen der Fluggäste.',en:'I speak five languages and know what passengers ask.'}},
+{id:'u10',name:'Nina Pichler',bu:'hr',role:{de:'Prävention',en:'Prevention services'},desk:true,skills:['ergo','safety'],interests:['train'],bio:{de:'Prävention & Gesundheit. Ich berate gern zu Ergonomie-Ideen.',en:'Prevention & health. Happy to advise on ergonomics ideas.'}},
+{id:'u11',name:'Florian Weiss',bu:'strat',role:{de:'Prozessmanagement',en:'Process management'},desk:true,skills:['lean','legal'],interests:['ai','train'],bio:{de:'Prozesse, Normen, Wissensmanagement.',en:'Processes, standards, knowledge management.'}}];
+const SEED_CONNS=['u0|u1','u0|u2','u1|u10','u2|u7','u5|u6','u6|u7','u3|u5','u2|u8','u6|u9','u10|u4'];
+function allUsers(){const m=new Map(USERS.map(u=>[u.id,u]));Object.values(R.users||{}).forEach(u=>m.set(u.id,u));return [...m.values()]}
+function user(id){return allUsers().find(u=>u.id===id)||{id,name:S.lang==='de'?'Unbekannt':'Unknown',bu:'',role:'',skills:[],interests:[],ghost:1}}
+function initials(n){return n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase()}
+function avc(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%997;return COLORS[h%COLORS.length]}
+function avatar(u,s){s=s||34;return `<span class="av" style="width:${s}px;height:${s}px;background:${u.anon?'#9aa1ad':avc(u.id)};font-size:${Math.round(s*.38)}px">${u.anon?'?':initials(u.name)}</span>`}
+
+const SEED=[
+{id:'c1',ill:'vest',route:'challenge',title:{de:'Leuchtende LED-Warnwesten für die Nachtschicht',en:'Glowing LED safety vests for the night shift'},problem:{de:'Nachts sind wir auf dem Vorfeld zwischen Schleppern und Gepäckzügen schwer zu sehen – reflektierende Streifen reichen bei Regen nicht.',en:'At night we are hard to see on the apron between tugs and baggage trains – reflective strips are not enough in the rain.'},solution:{de:'Warnwesten mit eingebauten LED-Streifen, aufladbar in der Pause.',en:'Safety vests with built-in LED strips, recharged during breaks.'},area:{de:'Vorfeld, Nachtschicht',en:'Apron, night shift'},author:'u1',bu:'gh',status:'implemented',votes:41,date:'2026-09-22',benefits:['safety'],depts:['Arbeitssicherheit','Einkauf'],feas:'E',startups:[],poster:{q:{de:'Nachts sieht man uns jetzt schon von Weitem. Dass meine Idee in zwei Monaten umgesetzt war, hat das ganze Team motiviert.',en:'At night you can now see us from far away. That my idea was live within two months motivated the whole team.'},impact:{de:'Seit 11/2026 im Einsatz · 240 Westen · alle Nachtschichten',en:'In use since 11/2026 · 240 vests · all night shifts'}},comments:[{u:'u10',d:'2026-11-20',t:{de:'Großartig – genau so stellen wir uns Prävention vor!',en:'Great – exactly how we imagine prevention!'}}]},
+{id:'c2',ill:'stairs',route:'challenge',title:{de:'Rutschfeste Stufen an mobilen Fluggasttreppen',en:'Non-slip steps on mobile passenger stairs'},problem:{de:'Bei Nässe und Frost rutschen Kolleg·innen auf den Metallstufen der Fluggasttreppen aus.',en:'In wet and frosty weather colleagues slip on the metal steps of passenger stairs.'},solution:{de:'Anti-Rutsch-Beläge auf alle Stufen kleben und quartalsweise prüfen.',en:'Fit anti-slip covers on all steps and check them quarterly.'},area:{de:'Fluggasttreppen',en:'Passenger stairs'},author:'u2',bu:'tech',status:'implemented',votes:22,date:'2026-09-30',benefits:['safety'],depts:['Technik','Arbeitssicherheit'],feas:'E',startups:[],comments:[]},
+{id:'c3',ill:'cart',route:'challenge',title:{de:'Elektrische Schiebehilfe für schwere Gepäckwagen',en:'Electric push-assist for heavy baggage carts'},problem:{de:'Volle Gepäckwagen von Hand zu schieben belastet Schultern und Rücken, vor allem auf der Rampe zur Gepäckhalle.',en:'Pushing full baggage carts by hand strains shoulders and backs, especially on the ramp to the baggage hall.'},solution:{de:'Eine kleine elektrische Schiebehilfe, die man an jeden Wagen andocken kann.',en:'A small electric push-assist that docks onto any cart.'},area:{de:'Gepäckhalle, Rampe',en:'Baggage hall, ramp'},author:'u8',bu:'cargo',status:'poc',votes:25,date:'2026-10-14',benefits:['ease','safety'],depts:['Technik','Einkauf'],feas:'M',startups:[],comments:[]},
+{id:'i1',ill:'mower',route:'idea',title:{de:'Autonomer Mähroboter für Grünflächen am Flughafen',en:'Autonomous mowing robot for airport green areas'},problem:{de:'Die regelmäßige Pflege der Grünflächen entlang der Vorfeldwege ist personalintensiv und bindet im Sommer bis zu vier Mitarbeitende pro Schicht.',en:'Regular maintenance of green areas along apron roads is labour-intensive and ties up to four staff per shift in summer.'},solution:{de:'Autonome Roboter (Mähroboter) mit GPS-Geofencing testen, die nachts außerhalb der Betriebsflächen selbstständig mähen.',en:'Test autonomous robots (robot mowers) with GPS geofencing that mow on their own at night outside operational areas.'},area:{de:'Grünflächen, Betriebsareale',en:'Green areas, operational sites'},author:'u7',bu:'ops',status:'poc',votes:23,date:'2026-09-14',benefits:['time','cost','green'],depts:['Technik','IT'],feas:'C',startups:['s1'],comments:[{u:'u2',d:'2026-09-20',t:{de:'Wichtig: Abstand zu Befeuerungen einhalten, sonst Störungen.',en:'Important: keep clear of the runway lights, otherwise disruptions.'}}]},
+{id:'i2',ill:'robot',route:'idea',title:{de:'Markierungsroboter für Bodenlinien am Vorfeld',en:'Line-marking robot for apron ground markings'},problem:{de:'Bodenmarkierungen am Vorfeld werden händisch nachgezogen. Das dauert lange und ist bei Hitze körperlich anstrengend.',en:'Apron ground markings are repainted by hand. It takes long and is physically demanding in the heat.'},solution:{de:'Einen autonomen Roboter, der Bodenlinien selbstständig markiert, mit einem Partner im Pilot testen.',en:'Pilot an autonomous robot that marks ground lines on its own, with a partner.'},area:{de:'Vorfeld, Stellplätze',en:'Apron, stands'},author:'u7',bu:'ops',status:'poc',votes:31,date:'2026-08-02',benefits:['time','ease','safety'],depts:['Technik','Arbeitssicherheit'],feas:'C',startups:['s2'],comments:[]},
+{id:'i3',ill:'light',route:'challenge',title:{de:'LED-Projektoren markieren Gefahrenzonen um Vorfeldfahrzeuge',en:'LED projectors mark danger zones around apron vehicles'},problem:{de:'Rangierbereiche um Schlepper und Hubwagen sind für Fußgänger auf dem Vorfeld schlecht erkennbar, besonders nachts. Unfallgefahr!',en:'Manoeuvring areas around tugs and lifts are hard for pedestrians on the apron to see, especially at night. Accident risk!'},solution:{de:'LED-Projektoren an Fahrzeugen projizieren Gefahrenzonen und Fahrwege auf den Boden.',en:'LED projectors on vehicles project danger zones and paths onto the ground.'},area:{de:'Vorfeld, Fahrzeuge',en:'Apron, vehicles'},author:'u2',bu:'tech',status:'backlog',checks:{legal:'ok',it:'open',safety:'ok',buy:'todo'},votes:27,date:'2026-12-02',benefits:['safety'],depts:['Einkauf','Arbeitssicherheit','Handling'],feas:'M',startups:[],comments:[{u:'u1',d:'2026-12-03',t:{de:'Bitte bei den Pushback-Schleppern zuerst testen!',en:'Please test on the pushback tugs first!'}}]},
+{id:'i4',ill:'tablet',route:'idea',title:{de:'Digitale Unterschrift für Schulungsnachweise in der Reinigung',en:'Digital sign-off for training records in cleaning'},problem:{de:'Nach jeder Schulung müssen alle Reinigungskräfte Papierlisten unterschreiben, die danach händisch erfasst werden.',en:'After every training, all cleaning staff sign paper lists that are then entered by hand.'},solution:{de:'Unterschrift per Tablet oder Handy, wie es in Cargo schon üblich ist.',en:'Sign-off by tablet or phone, as already common in cargo.'},area:{de:'Reinigung, Schulungen',en:'Cleaning, trainings'},author:'u3',bu:'cln',status:'screening',votes:12,date:'2026-11-18',benefits:['time','green'],depts:['IT','Recht'],feas:'E',startups:['s5'],comments:[]},
+{id:'i5',ill:'scan',route:'problem',title:{de:'Scanner im Cargo wird nicht genutzt – kein Stehtisch, kein Strom',en:'Cargo scanner unused – no standing desk, no power'},problem:{de:'Wir haben Laptop und Scanner für die Lieferscheine bekommen, aber vor Ort gibt es keinen Stehtisch und keine Steckdose. Also tippen wir weiter ab.',en:'We got a laptop and scanner for the delivery notes, but there is no standing desk and no socket on site. So we keep typing them in.'},solution:{de:'',en:''},area:{de:'Cargo-Halle, Wareneingang',en:'Cargo hall, goods receipt'},author:'u8',bu:'cargo',status:'screening',votes:9,date:'2026-11-27',benefits:['time'],depts:['IT','Technik'],feas:'',startups:[],comments:[]},
+{id:'i6',ill:'cart',route:'problem',title:{de:'Gepäckwagen stauen sich abends am Gate C',en:'Baggage carts pile up at gate C in the evening'},problem:{de:'Abends stauen sich die leeren Gepäckwagen am Gate C. Wir verlieren pro Umlauf rund 10 Minuten mit Suchen und Umstellen.',en:'In the evening, empty baggage carts pile up at gate C. We lose about 10 minutes per turnaround searching and moving them.'},solution:{de:'',en:''},area:{de:'Gate C, Gepäckhalle',en:'Gate C, baggage hall'},author:'u1',bu:'gh',status:'submitted',votes:14,date:'2026-12-01',benefits:['time','ease'],depts:['Handling'],feas:'',startups:[],comments:[]},
+{id:'i7',ill:'camera',route:'idea',title:{de:'KI-gestützte Optimierung der Flugzeugabfertigung (Turnaround)',en:'AI-powered aircraft turnaround optimisation'},problem:{de:'Verzögerungen im Turnaround werden erst spät erkannt, weil Status von Catering, Betankung und Beladung manuell gemeldet wird.',en:'Turnaround delays are spotted late because catering, fuelling and loading status is reported manually.'},solution:{de:'Kameras an den Positionen erkennen automatisch Abfertigungsschritte und warnen früh bei Verzögerungen.',en:'Cameras at the stands detect turnaround steps automatically and warn early about delays.'},area:{de:'Vorfeld, Abfertigung',en:'Apron, ground handling'},author:'u6',bu:'hub',status:'backlog',votes:18,date:'2026-11-12',benefits:['time','pax','cost'],depts:['IT','Handling','Recht'],feas:'C',startups:['s3'],comments:[{u:'u5',d:'2026-11-14',t:{de:'Bitte IT früh einbinden: Kameradaten = Datenschutz + kritische Infrastruktur.',en:'Please involve IT early: camera data = privacy + critical infrastructure.'}}]},
+{id:'i8',ill:'lang',route:'idea',title:{de:'Einreichen in jeder Sprache mit automatischer Übersetzung',en:'Submit in any language with automatic translation'},problem:{de:'Saisonkräfte, die wenig Deutsch sprechen, reichen kaum Ideen ein.',en:'Seasonal workers who speak little German rarely submit ideas.'},solution:{de:'Formular in mehreren Sprachen; Einträge werden automatisch ins Deutsche übersetzt.',en:'Form in several languages; entries are translated into German automatically.'},area:{de:'Ideenplattform',en:'Idea platform'},author:'u9',bu:'term',status:'screening',votes:16,date:'2026-11-20',benefits:['ease'],depts:['IT','Kommunikation'],feas:'E',startups:['s6'],comments:[]},
+{id:'i9',ill:'lift',route:'challenge',title:{de:'Hebehilfe beim Beladen des Gepäckraums',en:'Lifting aid for loading the aircraft hold'},problem:{de:'Beim Beladen im engen Gepäckraum heben wir schwere Koffer in gebückter Haltung. Viele haben Rückenschmerzen.',en:'When loading in the narrow hold we lift heavy bags while bent over. Many of us have back pain.'},solution:{de:'Ein Exoskelett oder eine mobile Hebehilfe für den Gepäckraum testen.',en:'Test an exoskeleton or a mobile lifting aid for the hold.'},area:{de:'Gepäckraum, Beladung',en:'Aircraft hold, loading'},author:'u1',bu:'gh',status:'screening',votes:34,date:'2026-12-03',benefits:['safety','ease'],depts:['Arbeitssicherheit','Einkauf'],feas:'M',startups:['s4'],comments:[{u:'u10',d:'2026-12-04',t:{de:'Aus Sicht Prävention sehr relevant – Rücken ist Thema Nr. 1.',en:'Very relevant from a prevention view – backs are issue no. 1.'}}]},
+{id:'i10',ill:'qr',route:'idea',title:{de:'QR-Code-Poster für Ideen in allen Pausenräumen',en:'QR-code idea posters in every break room'},problem:{de:'Wer keinen PC hat, findet die Ideenplattform kaum.',en:'Staff without a PC can hardly find the idea platform.'},solution:{de:'Poster mit QR-Code in Pausenräumen; der Code öffnet direkt die Problem Box am Handy.',en:'Posters with a QR code in break rooms; the code opens the Problem Box on the phone.'},area:{de:'Pausenräume',en:'Break rooms'},author:'u10',bu:'hr',status:'implemented',votes:21,date:'2026-10-05',benefits:['ease'],depts:['Kommunikation'],feas:'E',startups:[],comments:[]},
+{id:'i11',ill:'lift',route:'challenge',title:{de:'Exoskelett gegen Rückenschmerzen beim Gepäckverladen',en:'Exoskeleton against back pain when loading baggage'},problem:{de:'Beim Gepäckverladen im Flugzeug haben viele Kolleginnen und Kollegen Rückenschmerzen vom Heben in gebückter Haltung.',en:'Loading baggage into the aircraft gives many colleagues back pain from lifting while bent over.'},solution:{de:'Leichte Exoskelette für die Beladung testen.',en:'Test lightweight exoskeletons for loading.'},area:{de:'Beladung',en:'Loading'},author:'u0',bu:'gh',status:'submitted',votes:6,date:'2026-12-05',benefits:['safety','ease'],depts:['Arbeitssicherheit'],feas:'M',startups:['s4'],comments:[]},
+{id:'i12',ill:'cart',route:'problem',title:{de:'Lange Suche nach leeren Gepäckwagen am Gate C',en:'Long search for empty baggage carts at gate C'},problem:{de:'Am Gate C fehlen abends die leeren Gepäckwagen, sie stauen sich woanders. Das kostet jedes Mal Zeit beim Umlauf.',en:'At gate C, empty baggage carts are missing in the evening; they pile up elsewhere. It costs time on every turnaround.'},solution:{de:'',en:''},area:{de:'Gate C',en:'Gate C'},author:'u8',bu:'cargo',status:'submitted',votes:3,date:'2026-12-04',benefits:['time'],depts:[],feas:'',startups:[],comments:[]},
+{id:'i13',ill:'ice',route:'challenge',title:{de:'Glatteis-Sensoren an Fußwegen am Vorfeld',en:'Black-ice sensors on apron footpaths'},problem:{de:'Im Winter rutschen Fußgänger auf vereisten Fußwegen am Vorfeld aus, bevor gestreut wird. Unfallgefahr, besonders nachts.',en:'In winter, pedestrians slip on icy apron footpaths before gritting happens. Accident risk, especially at night.'},solution:{de:'Bodensensoren melden Glätte automatisch an den Winterdienst.',en:'Ground sensors report ice automatically to winter services.'},area:{de:'Vorfeld, Fußwege',en:'Apron, footpaths'},author:'u7',bu:'ops',status:'backlog',checks:{legal:'ok',it:'open',safety:'ok'},votes:19,date:'2026-12-02',benefits:['safety'],depts:['Technik','IT'],feas:'M',startups:[],comments:[]},
+{id:'i14',ill:'brain',route:'idea',title:{de:'Gemeinsames Unternehmensgedächtnis mit KI-Suche',en:'Shared company memory with AI search'},problem:{de:'Wichtiges Wissen liegt verstreut in Mails und Ordnern; bei Pensionierungen geht es verloren.',en:'Important knowledge is scattered across emails and folders; it is lost when people retire.'},solution:{de:'Eine KI-Suche über freigegebene Dokumente mit Quellenangabe.',en:'An AI search across approved documents, with sources.'},area:{de:'Wissensmanagement',en:'Knowledge management'},author:'u11',bu:'strat',status:'declined',votes:8,date:'2026-10-21',benefits:['time'],depts:['IT','Recht'],feas:'C',startups:[],comments:[],feedback:{de:'Danke für die Idee! Wir verfolgen sie nicht als eigenes Projekt, weil die IT gerade eine konzernweite KI-Suche einführt (Start Q2 2027). Wir haben deine Anforderungen dorthin weitergegeben.',en:'Thanks for the idea! We are not pursuing it as a separate project because IT is rolling out a group-wide AI search (start Q2 2027). We passed your requirements on to that team.'}}
+];
+const STARTUPS=[
+{id:'s1',name:'TurfBotics',c:'NL',field:{de:'Robotik / Grünpflege',en:'Robotics / grounds care'},trl:7,st:'pilot',desc:{de:'Autonome Mähroboter mit Geofencing für große Außenflächen.',en:'Autonomous mowers with geofencing for large outdoor areas.'},ideas:['i1']},
+{id:'s2',name:'LineMark Robotics',c:'NL',field:{de:'Robotik / Markierung',en:'Robotics / marking'},trl:8,st:'pilot',desc:{de:'Roboter für präzise Bodenmarkierungen auf Asphalt und Beton.',en:'Robots for precise ground markings on asphalt and concrete.'},ideas:['i2']},
+{id:'s3',name:'ApronVision AI',c:'DE',field:{de:'Computer Vision',en:'Computer vision'},trl:6,st:'contacted',desc:{de:'Kamera-KI, die Abfertigungsschritte am Flugzeug erkennt.',en:'Camera AI that detects turnaround steps at the aircraft.'},ideas:['i7']},
+{id:'s4',name:'LiftAssist Exo',c:'AT',field:{de:'Exoskelette / Ergonomie',en:'Exoskeletons / ergonomics'},trl:7,st:'scouted',desc:{de:'Leichte passive Exoskelette zur Entlastung des Rückens.',en:'Lightweight passive exoskeletons that relieve the back.'},ideas:['i9','i11']},
+{id:'s5',name:'SignFlow',c:'AT',field:{de:'Digitale Prozesse',en:'Digital processes'},trl:9,st:'scouted',desc:{de:'Mobile Unterschriften und Schulungsnachweise, rechtssicher.',en:'Mobile signatures and training records, legally compliant.'},ideas:['i4']},
+{id:'s6',name:'PolyForm',c:'CH',field:{de:'Sprach-KI',en:'Language AI'},trl:8,st:'contacted',desc:{de:'Mehrsprachige Formulare mit automatischer Übersetzung.',en:'Multilingual forms with automatic translation.'},ideas:['i8']},
+{id:'s7',name:'IceSense',c:'FI',field:{de:'Sensorik / Winterdienst',en:'Sensors / winter services'},trl:8,st:'scouted',desc:{de:'Bodensensoren, die Glätte in Echtzeit melden.',en:'Ground sensors that report ice in real time.'},ideas:['i13']},
+{id:'s8',name:'CleanDrive',c:'DE',field:{de:'Robotik / Reinigung',en:'Robotics / cleaning'},trl:8,st:'pilot',desc:{de:'Autonome Reinigungsmaschinen für Terminalflächen.',en:'Autonomous cleaning machines for terminal floors.'},ideas:[]}];
+const SEED_SOL={
+ i6:[{id:'ss1',u:'u2',d:'2026-12-02',v:7,t:{de:'Feste Sammelzone mit Bodenmarkierung bei C35 – der Schlepperfahrer holt die Wagen jede volle Stunde ab.',en:'A fixed collection zone with floor marking at C35 – the tug driver collects the carts every full hour.'}},{id:'ss2',u:'u8',d:'2026-12-03',v:4,t:{de:'Günstige GPS-Tracker an die Wagen, dann sieht man am Tablet, wo sie stehen.',en:'Cheap GPS trackers on the carts, so you can see on a tablet where they are.'}}],
+ i5:[{id:'ss3',u:'u5',d:'2026-11-29',v:5,t:{de:'Mobiler Stehtisch mit Akku – IT kann das als Standard-Arbeitsplatz bestellen.',en:'A mobile standing desk with a battery – IT can order it as a standard workstation.'}},{id:'ss4',u:'u11',d:'2026-11-30',v:2,t:{de:'Scanner an der Rampe montieren und Strom von der Ladestation nehmen.',en:'Mount the scanner at the ramp and take power from the charging station.'}}]};
+const SEED_EVENTS=[{t:'status',ref:'c1',st:'implemented',d:'2026-11-15T08:00:00Z'},{t:'status',ref:'c3',st:'poc',d:'2026-11-25T08:00:00Z'},{t:'status',ref:'i3',st:'backlog',d:'2026-12-04T09:00:00Z'},{t:'connect',u:'u0',ref:'u2',d:'2026-12-03T15:00:00Z'},{t:'connect',u:'u1',ref:'u10',d:'2026-12-04T11:30:00Z'}];
+const PROJECTS=[
+{t:{de:'Mähroboter Grünflächen',en:'Mowing robot for green areas'},s:4,bu:'ops',o:'u7',p:60,n:{de:'Pilotauswertung 01/2027',en:'Pilot review 01/2027'},idea:'i1'},
+{t:{de:'Markierungsroboter Vorfeld',en:'Apron line-marking robot'},s:4,bu:'ops',o:'u7',p:75,n:{de:'Abnahme Sicherheit',en:'Safety sign-off'},idea:'i2'},
+{t:{de:'Autonome Reinigung Terminal 3',en:'Autonomous cleaning Terminal 3'},s:5,bu:'cln',o:'u3',p:40,n:{de:'Rollout Pier West',en:'Rollout Pier West'}},
+{t:{de:'CT-Scanner Sicherheitskontrolle',en:'CT scanners at security'},s:6,bu:'sec',o:'u4',p:100,n:{de:'Abgeschlossen',en:'Completed'}},
+{t:{de:'RPA Lieferschein-Abgleich Cargo',en:'RPA delivery-note matching in cargo'},s:5,bu:'cargo',o:'u8',p:55,n:{de:'Arbeitsplatz vor Ort ausstatten',en:'Equip the workstation on site'}},
+{t:{de:'KI-Turnaround-Monitoring',en:'AI turnaround monitoring'},s:2,bu:'hub',o:'u6',p:25,n:{de:'IT-Security-Freigabe',en:'IT security approval'},idea:'i7'},
+{t:{de:'LED-Gefahrenzonen-Projektoren',en:'LED danger-zone projectors'},s:1,bu:'tech',o:'u2',p:15,n:{de:'Ausschreibung vorbereiten',en:'Prepare tender'},idea:'i3'},
+{t:{de:'Digitaler Zwilling Vorfeld',en:'Apron digital twin'},s:1,bu:'it',o:'u5',p:10,n:{de:'Use Cases definieren',en:'Define use cases'}},
+{t:{de:'Glatteis-Sensoren',en:'Black-ice sensors'},s:2,bu:'ops',o:'u7',p:20,n:{de:'Machbarkeit Winterdienst',en:'Feasibility with winter services'},idea:'i13'},
+{t:{de:'Exoskelette Beladung',en:'Exoskeletons for loading'},s:0,bu:'gh',o:'u1',p:5,n:{de:'Screening Challenge',en:'Challenge screening'},idea:'i9'},
+{t:{de:'Mehrsprachige Ideenplattform',en:'Multilingual idea platform'},s:3,bu:'it',o:'u5',p:30,n:{de:'Budgetentscheidung',en:'Budget decision'},idea:'i8'},
+{t:{de:'Digitale Schulungsnachweise',en:'Digital training records'},s:2,bu:'cln',o:'u3',p:20,n:{de:'Rechtliche Prüfung',en:'Legal check'},idea:'i4'}];
+let _ic={r:null,l:[]};
+function allIdeas(){if(_ic.r!==R){_ic={r:R,l:[...SEED,...(R.ideas||[]).map(x=>Object.assign({votes:0,comments:[],startups:[],user:1},x))]}}return _ic.l}
+Object.defineProperty(S,'ideas',{get:allIdeas});
+function idea(id){return S.ideas.find(i=>i.id===id)}
+const STATUS=['submitted','screening','backlog','poc','implemented'];
+const CH_END=new Date('2027-01-31T23:59:00');
+const CH_START=new Date('2026-09-15T00:00:00');
+function vlist(ref){return (R.votes&&R.votes[ref])||[]}
+function voted(ref){return !!ME&&vlist(ref).includes(ME)}
+function votes(i){return (i.votes||0)+vlist(i.id).length}
+function comments(i){return [...(i.comments||[]),...((R.comments||{})[i.id]||[])]}
+function solutions(i){return [...(SEED_SOL[i.id]||[]),...((R.solutions||{})[i.id]||[])].map(x=>Object.assign({},x,{n:(x.v||0)+vlist('sol:'+x.id).length}))}
+function stchip(s){return `<span class="chip st-${s}">${t('st_'+s)}</span>`}
+function conns(){return [...SEED_CONNS,...(R.conns||[])]}
+function isConn(a,b){const k=[a,b].sort().join('|');return conns().includes(k)}
+function contactsOf(id){return [...new Set(conns().filter(k=>k.split('|').includes(id)).map(k=>k.split('|').find(x=>x!==id)))].filter(x=>x!==id)}
+/* ---------- illustrations (used when no photo is uploaded) ---------- */
+const ILL={robot:['robot','#5a3fc0','#8d7be6'],mower:['plant-2','#2d6a43','#7cc08e'],light:['bulb','#e8772e','#f7c46b'],tablet:['device-tablet','#16a085','#6fd3bd'],scan:['scan','#34495e','#7f93a8'],cart:['trolley','#d35400','#f39c5a'],camera:['camera','#2348a6','#6b8ef0'],lang:['language','#8e44ad','#c08ad8'],lift:['stretching','#c0392b','#ee8a7d'],qr:['qrcode','#245637','#58a873'],ice:['snowflake','#2f7fd0','#9fd0f7'],brain:['brain','#5a3fc0','#b29cf0'],vest:['shirt','#d68910','#f7d36b'],stairs:['stairs','#7f4f24','#c79a6b'],luggage:['luggage','#2d6a43','#6fb386'],plane:['plane','#2f5fd0','#8fb0f5'],shield:['shield-check','#16a085','#74d1bf'],leaf:['leaf','#3f8457','#9bd3a9'],idea:['bulb','#2d6a43','#58a873'],problem:['alert-triangle','#e8772e','#f2a65e']};
+const ILL_PICK=['plane','luggage','cart','lift','robot','light','shield','ice','tablet','camera','leaf','idea'];
+const ILLRX=[[/robot|autonom|drohne|drone/,'robot'],[/mäh|mow|grünfl|green area/,'mower'],[/schnee|eis|glätte|frost|ice|snow|winter/,'ice'],[/licht|led|lampe|beleucht|light|lamp/,'light'],[/weste|vest|kleidung|clothing/,'vest'],[/treppe|stufe|stair|step/,'stairs'],[/wagen|cart|trolley|schlepp|tug/,'cart'],[/heb|rücken|exo|bück|lift|back pain|ergonom/,'lift'],[/koffer|gepäck|beladen|baggage|luggage|loading|bags/,'luggage'],[/tablet|app|handy|phone|digital|unterschrift|signature/,'tablet'],[/scan|lieferschein|delivery note|papier|paper/,'scan'],[/kamera|camera|video/,'camera'],[/sprache|übersetz|language|translat/,'lang'],[/ki\b|\bai\b|künstl|wissen|knowledge|daten|data/,'brain'],[/sicher|unfall|gefahr|safety|accident|danger/,'shield'],[/umwelt|energie|co2|müll|environment|energy|waste|nachhalt|sustain/,'leaf'],[/flug|plane|aircraft|flugzeug/,'plane']];
+function pickIll(txt,route){const x=(txt||'').toLowerCase();for(const [rx,k] of ILLRX)if(rx.test(x))return k;return route==='problem'?'problem':'idea'}
+function hsh(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%9973;return h}
+function illus(key,seed,cls){const [n,a,b]=ILL[key]||ILL.idea;const h=hsh(seed||key);const x1=150+h%40,y1=10+h%25,x2=10+h%50;
+ return `<div class="pic ${cls||''}" style="background:linear-gradient(135deg,${a},${b})"><svg class="deco" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="${x1}" cy="${y1}" r="46" fill="#fff" opacity=".13"/><circle cx="${x2}" cy="112" r="36" fill="#fff" opacity=".1"/><path d="M-10 ${96+h%12} L210 ${66+h%14}" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-dasharray="12 9"/><path d="M-10 ${116+h%8} L210 ${86+h%10}" stroke="#fff" stroke-opacity=".12" stroke-width="12"/></svg><span class="mi">${ic(n)}</span></div>`}
+function pic(i,cls){if(i.img){const u=imgURL(i.img);if(u)return `<div class="pic ${cls||''}"><img src="${esc(u)}" alt="" loading="lazy"></div>`}return illus(i.ill||pickIll(L(i.title)+' '+L(i.problem),i.route),i.id,cls)}
+function thumb(i){return pic(i,'thumbp')}
+
+function routechip(r){return r==='problem'?`<span class="chip o">${ic('inbox')} ${t('pbox')}</span>`:r==='challenge'?`<span class="chip b">${ic('trophy')} ${t('ch')}</span>`:`<span class="chip g">${ic('bulb')} ${t('chIdeas')}</span>`}
+function fmtD(d){const x=new Date(d);return x.toLocaleDateString(S.lang==='de'?'de-AT':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function ideaCard(i){const u=i.anon?{anon:1,name:'Anonym',id:'x'}:user(i.author);return `<a class="ideacard" href="#/idea/${i.id}">${pic(i,'thumbp hide-m')}<div style="flex:1;min-width:0"><div class="row wrapr" style="gap:6px">${routechip(i.route)}${stchip(i.status)}</div><h4>${esc(L(i.title))}</h4><div class="mut sm clamp">${esc(L(i.problem))}</div><div class="row sm mut mt0" style="margin-top:8px">${avatar(u,22)}<span>${esc(u.anon?(S.lang==='de'?'Anonym':'Anonymous'):u.name)} · ${esc(bu(i.bu))}</span><span class="sp"></span><span>${ic('message-circle')} ${comments(i).length}</span><span class="hide-m">${fmtD(i.date)}</span></div></div><button class="vote ${voted(i.id)?'on':''}" data-act="vote" data-id="${i.id}">${ic('thumb-up')}<span>${votes(i)}</span></button></a>`}
+
+/* ---------- text similarity (AI pre-screening) ---------- */
+const STOP=new Set('beim tut mir uns wir der die das und oder ein eine einer eines einem den dem des zu zum zur im in am an auf aus bei mit von vor für fur ist sind wird werden wir ihr sie es ich du man nicht kein keine auch nur noch schon sehr wie was wenn dann als so um über uber unter nach jede jeden jedes jedem pro mal the and or a an of to in on at for with from by is are be was were it this that we our you they them their not no also only very how what when then as so per each every into out up its has have had can could will would there than more less after before about'.split(' '));
+function toks(s){const out=[];(s||'').toLowerCase().split(/[^a-zäöüß0-9]+/).filter(w=>w.length>2&&!STOP.has(w)).forEach(w=>{const st=w.length>5?w.replace(/(en|er|es|e|s|n)$/,''):w;out.push(st);if(st.length>=7)for(let k=0;k+5<=st.length;k++)out.push('#'+st.slice(k,k+5))});return out}
+function docText(i){return [i.title.de,i.title.en,i.problem.de,i.problem.en,(i.solution||{}).de,(i.solution||{}).en].join(' ')}
+function buildIDF(docs){const df={};docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));const N=docs.length;const idf={};for(const w in df)idf[w]=Math.log((N+1)/(df[w]+.5));return idf}
+function vec(tk,idf){const v={};tk.forEach(w=>v[w]=(v[w]||0)+1);let n=0;for(const w in v){v[w]*=(idf[w]||Math.log(S.ideas.length+1));n+=v[w]*v[w]}n=Math.sqrt(n)||1;for(const w in v)v[w]/=n;return v}
+function cos(a,b){let s=0;for(const w in a)if(b[w])s+=a[w]*b[w];return s}
+function corpus(){const docs=S.ideas.map(i=>toks(docText(i)));const idf=buildIDF(docs);return {idf,vecs:S.ideas.map((i,k)=>vec(docs[k],idf))}}
+function similarTo(text,exclude,min){const C=corpus();const v=vec(toks(text),C.idf);return S.ideas.map((i,k)=>({i,s:cos(v,C.vecs[k])})).filter(x=>x.i.id!==exclude&&x.s>=(min||.18)).sort((a,b)=>b.s-a.s).slice(0,3)}
+function screen(){const C=corpus();const n=S.ideas.length;const par=[...Array(n).keys()];const f=x=>par[x]===x?x:(par[x]=f(par[x]));const pairs=[];
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const s=cos(C.vecs[a],C.vecs[b]);if(s>=.16){par[f(a)]=f(b)}if(s>=.4)pairs.push({a:S.ideas[a],b:S.ideas[b],s})}
+ const groups={};for(let k=0;k<n;k++){const r=f(k);(groups[r]=groups[r]||[]).push(k)}
+ const clusters=Object.values(groups).filter(g=>g.length>1).map(g=>{const sc={};g.forEach(k=>{for(const w in C.vecs[k])sc[w]=(sc[w]||0)+C.vecs[k][w]});const kw=Object.entries(sc).filter(x=>x[0][0]!=='#').sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);return {ideas:g.map(k=>S.ideas[k]),kw}}).sort((a,b)=>b.ideas.length-a.ideas.length);
+ return {clusters,pairs:pairs.sort((a,b)=>b.s-a.s)}}
+const BVW=/schild|markier|reparat|kaputt|werkzeug|aschenbecher|lampe|sign|repair|broken|tool|ashtray|lamp|paint/;
+function triage(i){const tx=docText(i).toLowerCase();if(i.route==='problem'&&BVW.test(tx))return ['BV',.7];if(/robot|ki|ai|sensor|kamera|camera|exo|digital|autonom|app|tablet|scanner/.test(tx))return [S.lang==='de'?'Innovationsprojekt (Hub)':'Innovation project (Hub)',.82];if(i.route==='problem')return [S.lang==='de'?'Community-Lösungssuche':'Community solution search',.64];return [S.lang==='de'?'Ideen-Backlog':'Idea backlog',.58]}
+
+/* ---------- "Did you know?" – employee ideas that became breakthroughs ---------- */
+const FACTS=[
+{y:1925,w:'Richard Drew · 3M',de:'Ein junger Laborassistent sah Autolackierer fluchen, weil ihre Abdeckungen den Lack abrissen. Sein Chef sagte, er solle aufhören zu experimentieren – er machte heimlich weiter und erfand das Abdeckband (Masking Tape).',en:'A young lab assistant saw car painters cursing because their masking ripped off the paint. His boss told him to stop experimenting – he carried on and invented masking tape.'},
+{y:1930,w:'Richard Drew · 3M',de:'Aus Drews Hartnäckigkeit entstand nicht nur das Scotch-Klebeband, sondern auch die 3M-Kultur, Mitarbeitenden Zeit für eigene Ideen zu geben.',en:'Drew’s persistence produced not only Scotch tape but also 3M’s culture of giving employees time for their own ideas.'},
+{y:1974,w:'Art Fry · 3M',de:'Ein Kollege hatte einen „zu schwachen“ Kleber erfunden, den niemand brauchte. Art Fry nutzte ihn für Lesezeichen im Kirchenchor-Gesangbuch – daraus wurden die Post-it-Notizen (1980).',en:'A colleague had invented a “too weak” glue nobody wanted. Art Fry used it for bookmarks in his church-choir hymnal – the result was the Post-it Note (1980).'},
+{y:1945,w:'Percy Spencer · Raytheon',de:'Ein Ingenieur bemerkte, dass ein Schokoriegel in seiner Tasche neben einem Radargerät geschmolzen war. Statt es abzutun, ging er der Sache nach – der Mikrowellenherd entstand.',en:'An engineer noticed that a chocolate bar in his pocket had melted next to a radar unit. Instead of shrugging it off, he investigated – the microwave oven was born.'},
+{y:1965,w:'Stephanie Kwolek · DuPont',de:'Eine Chemikerin bestand darauf, eine trübe Lösung zu verspinnen, obwohl der zuständige Techniker zögerte. Daraus wurde Kevlar – heute in Schutzwesten und Helmen.',en:'A chemist insisted on spinning a cloudy solution, even though the technician was reluctant. It became Kevlar – used today in protective vests and helmets.'},
+{y:1938,w:'Roy Plunkett · DuPont',de:'Eine Gasflasche schien leer, wog aber zu viel. Roy Plunkett sägte sie auf statt sie zu entsorgen – und fand Teflon.',en:'A gas cylinder seemed empty but weighed too much. Roy Plunkett cut it open instead of discarding it – and found Teflon.'},
+{y:1969,w:'Gary Starkweather · Xerox',de:'Sein Chef nannte die Idee eines Laserdruckers „schrecklich“. Starkweather arbeitete trotzdem weiter und ließ sich versetzen. Der Laserdrucker brachte Xerox später Milliarden.',en:'His boss called the idea of a laser printer “terrible”. Starkweather kept going and got himself transferred. The laser printer later earned Xerox billions.'},
+{y:1969,w:'Ted Hoff · Intel',de:'Für einen Taschenrechner-Auftrag sollte Intel zwölf Spezialchips bauen. Ingenieur Ted Hoff schlug stattdessen einen programmierbaren Chip vor – den ersten Mikroprozessor (Intel 4004, 1971).',en:'For a calculator order Intel was to build twelve custom chips. Engineer Ted Hoff proposed one programmable chip instead – the first microprocessor (Intel 4004, 1971).'},
+{y:1979,w:'John Vaught · HP',de:'Ein HP-Ingenieur beobachtete, wie eine Kaffeemaschine Wasser durch Hitze bewegt. Die Idee führte zum Thermo-Tintenstrahldrucker (HP ThinkJet, 1984).',en:'An HP engineer watched how a coffee percolator moves water using heat. The idea led to the thermal inkjet printer (HP ThinkJet, 1984).'},
+{y:1956,w:'Bette Nesmith Graham',de:'Eine Bank-Sekretärin korrigierte Tippfehler heimlich mit weißer Farbe. Daraus wurde Liquid Paper – 1979 für 47,5 Mio. Dollar an Gillette verkauft.',en:'A bank secretary secretly fixed typos with white paint. It became Liquid Paper – sold to Gillette in 1979 for $47.5 million.'},
+{y:1975,w:'Eric Favre · Nestlé',de:'Ein Nestlé-Ingenieur beobachtete in Rom einen Barista und entwickelte die Kaffeekapsel. Nestlé zögerte rund zehn Jahre – 1986 entstand Nespresso.',en:'A Nestlé engineer watched a barista in Rome and developed the coffee capsule. Nestlé hesitated for about ten years – Nespresso was founded in 1986.'},
+{y:1993,w:'Dina Campion · Starbucks',de:'Eine Bezirksleiterin in Kalifornien sah, dass kleine Cafés kalte Mixgetränke verkauften, und testete das in ihren Filialen – gegen anfängliche Skepsis an der Spitze. Daraus wurde der Frappuccino.',en:'A district manager in California saw small cafés selling blended cold drinks and tested it in her stores – despite early scepticism at the top. It became the Frappuccino.'},
+{y:2001,w:'Paul Buchheit · Google',de:'Google-Mitarbeiter Nr. 23 baute die erste Version von Gmail an einem Tag aus vorhandenem Code. Viele hielten den Start am 1. April 2004 für einen Scherz.',en:'Google employee no. 23 built the first version of Gmail in one day from existing code. Many thought its launch on 1 April 2004 was a joke.'},
+{y:2004,w:'Charlie Ward · Amazon',de:'Ein Software-Ingenieur fragte: Warum zahlen Kund·innen nicht eine Jahresgebühr und dafür ist der Versand gratis? Daraus wurde Amazon Prime (2005).',en:'A software engineer asked: why not let customers pay one annual fee and ship for free? It became Amazon Prime (2005).'},
+{y:2007,w:'Facebook-Team',de:'Die Idee eines „Awesome“-Buttons bekam auf dem internen Ideenboard genug Stimmen für einen Hackathon. Der Chef lehnte zuerst ab – Daten überzeugten ihn. 2009 kam der Like-Button.',en:'The idea of an “awesome” button got enough votes on the internal ideas board for a hackathon. The boss first said no – data convinced him. The Like button launched in 2009.'},
+{y:1972,w:'Bill Franklin · Southwest Airlines',de:'Die Airline musste eines von vier Flugzeugen verkaufen. Das Bodenteam schaffte die Abfertigung in 10 Minuten – so flogen drei Maschinen den Plan von vier.',en:'The airline had to sell one of its four aircraft. The ground team turned planes around in 10 minutes – so three aircraft flew the schedule of four.'},
+{y:'1990er',w:'Jos van Bedaf · Flughafen Schiphol',de:'Der Leiter der Reinigung am Flughafen Amsterdam hatte die Idee, eine kleine Fliege in die Urinale zu drucken. Der Flughafen berichtete von rund 80 % weniger Verschmutzung.',en:'The cleaning manager at Amsterdam airport had the idea of printing a small fly in the urinals. The airport reported about 80% less spillage.'},
+{y:1994,w:'Ken Kutaragi · Sony',de:'Ein Sony-Ingenieur entwickelte ohne offiziellen Auftrag einen Soundchip für eine fremde Spielkonsole und wäre dafür fast entlassen worden. Später setzte er die PlayStation durch.',en:'A Sony engineer built a sound chip for another company’s console without approval and was nearly fired. Later he pushed through the PlayStation.'}];
+function factBox(){const f=FACTS[S.factIx%FACTS.length];return `<div class="card fact" id="factbox"><div class="fh">${ic('bulb')} ${t('fact')}</div><div class="ft">${esc(f[S.lang])}</div><div class="row"><span class="fw">${esc(f.w)} · ${esc(String(f.y).replace('er',S.lang==='de'?'er':'s'))}</span><span class="sp"></span><button class="btn ghost sm" data-act="fact" style="padding:4px 6px">${t('factNext')} ${ic('chevron-right')}</button></div></div>`}
+
+/* ---------- social helpers ---------- */
+function me(){return ME?user(ME):null}
+function anonName(){return S.lang==='de'?'Anonym':'Anonymous'}
+function firstName(u){return (u.name||'').split(' ')[0]}
+function uLink(id,inner){return `<a href="#/user/${id}">${inner}</a>`}
+function ago(d){const ms=Date.now()-new Date(d).getTime();const m=Math.round(ms/6e4),h=Math.round(ms/36e5),dd=Math.round(ms/864e5);const de=S.lang==='de';
+ if(m<1)return de?'gerade eben':'just now';if(m<60)return de?`vor ${m} Min.`:`${m} min ago`;if(h<24)return de?`vor ${h} Std.`:`${h} h ago`;if(dd<7)return de?`vor ${dd} Tg.`:`${dd} d ago`;return fmtD(d)}
+function matchOf(a,b){const res=[];let sc=0;const A=a.skills||[],AI=a.interests||[],B=b.skills||[],BI=b.interests||[];
+ AI.filter(x=>B.includes(x)).forEach(x=>{sc+=3;res.push(['help',x])});
+ A.filter(x=>BI.includes(x)).forEach(x=>{sc+=2;res.push(['int',x])});
+ AI.filter(x=>BI.includes(x)).forEach(x=>{sc+=2;res.push(['both',x])});
+ if(a.bu&&a.bu===b.bu){sc+=1;res.push(['bu',''])}
+ return {sc,res}}
+function whyTxt(r){const [k,x]=r;return k==='bu'?t('why_bu'):`${t('why_'+k)} <b>${esc(tagL(x))}</b>`}
+function suggestions(n){const m=me();if(!m||m.ghost)return [];return allUsers().filter(u=>u.id!==ME&&!isConn(ME,u.id)).map(u=>Object.assign({u},matchOf(m,u))).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,n||4)}
+function connBtn(id,small){if(!ME||id===ME)return '';const on=isConn(ME,id);return `<button class="btn ${on?'':'grn'}" data-act="connect" data-id="${id}" data-on="${on?0:1}" style="${small?'padding:6px 10px;font-size:13px':''}">${ic(on?'user-check':'user-plus')} ${on?t('connected'):t('connect')}</button>`}
+function msgBtn(id){return ME&&id!==ME?`<a class="btn" href="#/messages/${id}">${ic('message-circle')} ${t('message')}</a>`:''}
+function personRow(u,extra){return `<div class="person">${uLink(u.id,avatar(u,40))}<div style="flex:1;min-width:0"><a href="#/user/${u.id}"><b>${esc(u.name)}</b></a><div class="xs mut">${esc(L(u.role))} · ${esc(bu(u.bu))}</div>${extra||''}</div>${connBtn(u.id,1)}</div>`}
+function tagList(arr,cls){return (arr||[]).map(x=>`<span class="tag ${cls}">${esc(tagL(x))}</span>`).join('')}
+function sugBox(){const L2=suggestions(4);return `<div class="card"><h3>${ic('users-group')} ${t('suggest2')}</h3>${L2.length?L2.map(x=>personRow(x.u,`<div class="xs" style="margin-top:2px">${whyTxt(x.res[0])}</div>`)).join(''):`<div class="mut sm">${S.lang==='de'?'Ergänze Interessen in deinem Profil, dann schlagen wir passende Leute vor.':'Add interests to your profile and we will suggest matching people.'}</div>`}<a class="btn ghost sm" href="#/users" style="padding-left:0;margin-top:6px">${t('allPeople')} ${ic('arrow-right')}</a></div>`}
+function stats(id){const mine=S.ideas.filter(i=>i.author===id&&!i.anon);const rec=mine.reduce((s,i)=>s+votes(i),0);
+ const sols=[];S.ideas.forEach(i=>solutions(i).forEach(x=>{if(x.u===id)sols.push(Object.assign({idea:i},x))}));const solV=sols.reduce((s,x)=>s+x.n,0);
+ const pts=mine.length*20+rec*2+mine.filter(i=>i.status==='poc').length*50+mine.filter(i=>i.status==='implemented').length*100+sols.length*10+solV*2;
+ return {mine,rec,sols,solV,pts}}
+function meCard(m){const st=stats(ME);return `<div class="card"><div class="row">${uLink(ME,avatar(m,46))}<div style="flex:1;min-width:0"><a href="#/user/${ME}"><b>${esc(m.name)}</b></a><div class="xs mut">${esc(L(m.role))} · ${esc(bu(m.bu))}</div></div></div><div class="row" style="margin-top:12px;gap:8px"><div class="kpi" style="flex:1;padding:8px 10px"><div class="v" style="font-size:20px">${st.pts}</div><div class="l">${t('points')}</div></div><div class="kpi" style="flex:1;padding:8px 10px"><div class="v" style="font-size:20px">${contactsOf(ME).length}</div><div class="l">${t('contacts')}</div></div><div class="kpi" style="flex:1;padding:8px 10px"><div class="v" style="font-size:20px">${st.mine.length}</div><div class="l">${t('ideasN')}</div></div></div></div>`}
+function solVote(so){return `<button class="act ${voted('sol:'+so.id)?'on':''}" data-act="vote" data-id="sol:${so.id}">${ic('thumb-up')} ${so.n}</button>`}
+
+/* ---------- activity feed ---------- */
+function feedItems(){const ev=[...SEED_EVENTS,...(R.events||[])];
+ SEED.forEach(i=>ev.push({t:'idea',u:i.author,ref:i.id,d:i.date+'T07:00:00Z'}));
+ SEED.forEach(i=>(i.comments||[]).forEach(c=>ev.push({t:'comment',u:c.u,ref:i.id,x:L(c.t),d:c.d+'T12:00:00Z'})));
+ Object.entries(SEED_SOL).forEach(([k,l])=>l.forEach(x=>ev.push({t:'solution',u:x.u,ref:k,sid:x.id,d:x.d+'T10:00:00Z'})));
+ return ev.sort((a,b)=>String(b.d).localeCompare(String(a.d)))}
+function emb(i,compact){return `<a class="emb" href="#/idea/${i.id}">${pic(i,'thumbp')}<div style="flex:1;min-width:0"><div class="row wrapr" style="gap:6px">${routechip(i.route)}${stchip(i.status)}</div><h4>${esc(L(i.title))}</h4>${compact?'':`<div class="sm mut clamp">${esc(L(i.problem))}</div>`}</div></a>${compact?'':`<div class="acts"><button class="act ${voted(i.id)?'on':''}" data-act="vote" data-id="${i.id}">${ic('thumb-up')} ${votes(i)}</button><a class="act" href="#/idea/${i.id}?to=c">${ic('message-circle')} ${comments(i).length}</a>${i.route==='problem'?`<a class="act" href="#/idea/${i.id}?to=sol">${ic('bulb')} ${t('solPost')} · ${solutions(i).length}</a>`:''}</div>`}`}
+function feedItem(e){const it=e.ref?idea(e.ref):null;
+ if(['idea','comment','solution','status'].includes(e.t)&&!it)return '';
+ const u=e.u?user(e.u):null;const real=u&&!u.ghost;
+ const who=real?`<a href="#/user/${u.id}"><b>${esc(u.name)}</b></a>`:`<b>${t('ev_anon')}</b>`;
+ const av=e.t==='status'?`<span class="av" style="width:40px;height:40px;background:var(--b)">${ic('rocket')}</span>`:real?uLink(u.id,avatar(u,40)):avatar({anon:1,id:'x'},40);
+ let head='',body='';
+ if(e.t==='idea'){head=`${who} ${t('ev_'+(it.route==='idea'?'idea':it.route))}`;body=emb(it)}
+ else if(e.t==='comment'){head=`${who} ${t('ev_comment')}`;body=`<div class="said">„${esc(e.x||'')}“</div>${emb(it,1)}`}
+ else if(e.t==='solution'){const so=solutions(it).find(x=>x.id===e.sid);head=`${who} ${t('ev_solution')}`;body=`<div class="said">${ic('bulb')} ${esc(so?L(so.t):(e.x||''))}</div>${so?`<div class="acts">${solVote(so)}</div>`:''}${emb(it,1)}`}
+ else if(e.t==='connect'){const o=user(e.ref);if(o.ghost||!real)return '';head=`${who} ${t('ev_connect')} <a href="#/user/${o.id}"><b>${esc(o.name)}</b></a>`}
+ else if(e.t==='join'){if(!real)return '';head=`${who} ${t('ev_join')} · ${esc(bu(u.bu))}`;body=`${(u.interests||[]).length?`<div style="margin-top:8px">${tagList(u.interests,'i')}</div>`:''}${u.id!==ME?`<div class="acts">${connBtn(u.id,1)}</div>`:''}`}
+ else if(e.t==='status'){head=`<a href="#/idea/${it.id}"><b>${esc(L(it.title))}</b></a> ${t('ev_status')} <b>${t('st_'+e.st)}</b>`;body=emb(it,1)}
+ else return '';
+ return `<div class="post"><div class="hd">${av}<div style="flex:1;min-width:0">${head}<span class="xs mut">${ago(e.d)}</span></div></div>${body}</div>`}
+
+/* ---------- views ---------- */
+function vHome(){const m=me();const my=ME?S.ideas.filter(i=>i.author===ME).slice(-3).reverse():[];
+ const set=new Set([...(ME?contactsOf(ME):[]),ME]);
+ let items=feedItems();if(S.feed==='mine')items=items.filter(e=>set.has(e.u)||(e.t==='connect'&&set.has(e.ref)));
+ const N=S.feedN||20;const html=items.slice(0,N).map(feedItem).filter(Boolean).join('');
+ return `<div class="grid side"><div>
+ <section class="hero"><h1>${m&&!m.ghost?t('helloN').replace('{n}',esc(firstName(m))):t('hello')}</h1><div style="opacity:.9;max-width:620px;position:relative;z-index:2">${t('heroSub')}</div>${wizard()}</section>
+ <div class="row wrapr mt" style="margin-bottom:10px"><h2 style="margin:0;flex:1">${t('feed')}</h2><div class="tabs" style="margin:0;border:0">${['all','mine'].map(k=>`<button class="${S.feed===k?'on':''}" data-act="feedtab" data-v="${k}">${t(k==='all'?'feedAll':'feedMine')}</button>`).join('')}</div></div>
+ <div class="feed">${html||`<div class="empty">${t('feedEmpty')}</div>`}</div>
+ ${items.length>N?`<div class="mt"><button class="btn" data-act="more">${S.lang==='de'?'Mehr anzeigen':'Show more'}</button></div>`:''}
+ </div><aside class="grid" style="align-content:start">${m&&!m.ghost?meCard(m):''}${sugBox()}${factBox()}
+ <div class="card"><h3>${t('yourIdeas')}</h3>${my.length?my.map(i=>`<a href="#/idea/${i.id}" class="lead"><span style="flex:1"><b style="font-size:14px">${esc(L(i.title))}</b><div class="mt0">${miniTrack(i)}</div></span></a>`).join(''):`<div class="mut sm">${t('none')}</div>`}</div>
+ </aside></div>`}
+function chStrip(){const r=route().parts[0];if(r==='challenge'||r==='submit'||r==='messages')return '';const d=Math.max(0,Math.ceil((CH_END-new Date())/864e5));
+ return `<div class="chstrip"><div class="in2"><span class="lbl">${ic('trophy')} ${t('chLbl')}</span><a class="tp" href="#/challenge">${esc(t('chT'))}</a><span class="dl">${t('chLeft').replace('{d}',d)}</span><a class="cta" href="#/submit/challenge">${ic('bulb')} ${t('subNowCTA')}</a></div></div>`}
+function chStage(i){return {submitted:'idea',screening:'idea',backlog:'feas',poc:'poc',implemented:'done'}[i.status]}
+function vChallenge(){const L2=S.ideas.filter(i=>i.route==='challenge'&&i.status!=='declined');
+ const cols=[['idea','#8a93a3','#eef0f3'],['feas','#c99a06','#fbf3d9'],['poc','#e8772e','#fdeee2'],['done','#2d6a43','#e4f0e8']];
+ const by=k=>L2.filter(i=>chStage(i)===k).sort((a,b)=>votes(b)-votes(a));
+ const card=i=>{const u=i.anon?{anon:1,id:'x',name:anonName()}:user(i.author);
+  const ck=i.checks?`<div class="row wrapr" style="gap:4px;margin:0 0 8px">${Object.entries(i.checks).map(([k,v])=>`<span class="chk ${v}">${v==='ok'?ic('check'):v==='open'?ic('clock'):ic('circle-dashed')} ${t('ck_'+k)}</span>`).join('')}</div>`:'';
+  return `<a class="bcard" href="#/idea/${i.id}">${pic(i)}<div class="bb"><b>${esc(L(i.title))}</b>${ck}<div class="row xs mut" style="gap:6px">${avatar(u,22)}<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name)}</span><span>${ic('thumb-up')} ${votes(i)}</span><span>${ic('message-circle')} ${comments(i).length}</span></div></div></a>`};
+ const poster=i=>{const u=user(i.author);return `<a class="bcard poster" href="#/idea/${i.id}" style="position:relative"><span class="ribbon">${ic('star')} ${t('poster')}</span>${pic(i)}<div class="bb"><b style="font-size:16px">${esc(L(i.title))}</b><div class="quote">„${esc(L(i.poster.q))}“</div><div class="row xs" style="gap:8px">${avatar(u,28)}<div><div style="font-weight:700;font-size:13px">${esc(u.name)}</div><div class="mut">${esc(L(u.role))} · ${esc(bu(u.bu))}</div></div></div><div class="chip g" style="margin-top:10px;white-space:normal;line-height:1.3">${ic('check')} ${esc(L(i.poster.impact))}</div></div></a>`};
+ return `<section class="chhero"><div class="xs" style="font-weight:800;letter-spacing:.8px;opacity:.85">${ic('trophy')} ${t('chLbl')} · 15.09.2026 – 31.01.2027</div><h1>${t('chT')}</h1><div style="max-width:700px;opacity:.92;font-size:16px">${t('chD')}</div>
+ <div class="row wrapr" style="margin-top:22px;gap:16px">${countdown()}<span class="sp"></span><a class="cta huge" href="#/submit/challenge">${ic('bulb')} ${t('subNowBig')}</a></div></section>
+ <div class="row wrapr mt" style="align-items:flex-end"><div style="flex:1;min-width:240px"><h2 style="margin:0">${t('curProj')}</h2><div class="mut sm">${t('curProjD')}</div></div><span class="chip">${L2.length} ${t('ideasIn')}</span></div>
+ <div class="board" style="margin-top:12px">${cols.map(([k,c,bg],ix)=>{const l=by(k);const post=k==='done'?l.find(i=>i.poster):null;return `<div class="bcol" style="background:${bg}"><h4><span class="stp" style="background:${c}">${k==='done'?ic('check'):ix+1}</span><span>${t('bs_'+k)}</span><span class="chip n">${l.length}</span></h4>${post?poster(post):''}${l.filter(i=>i!==post).map(card).join('')||(post?'':`<div class="xs mut" style="padding:8px">–</div>`)}</div>`}).join('')}</div>
+ <div class="card mt"><h3>${t('rules')}</h3>${[['list-check',t('r1')],['eye-off',t('r2')],['award',t('r4')]].map(([n,x])=>`<div class="row sm" style="align-items:flex-start;margin:9px 0"><span style="color:var(--b)">${ic(n)}</span><span>${x}</span></div>`).join('')}</div>
+ <div class="fab"><a class="cta" style="width:100%;justify-content:center;padding:13px;font-size:16px" href="#/submit/challenge">${ic('bulb')} ${t('subNowCTA')}</a></div>`}
+function pCard(u,extra){return `<div class="card" style="min-width:0"><div class="row">${uLink(u.id,avatar(u,48))}<div style="flex:1;min-width:0"><a href="#/user/${u.id}"><b>${esc(u.name)}</b></a><div class="sm mut">${esc(L(u.role))} · ${esc(bu(u.bu))}</div></div></div>${extra||''}<div style="margin-top:8px">${tagList((u.skills||[]).slice(0,3),'s')}${tagList((u.interests||[]).slice(0,3),'i')}</div><div class="row" style="margin-top:8px;gap:8px">${connBtn(u.id,1)}${ME&&u.id!==ME?`<a class="btn" style="padding:6px 10px;font-size:13px" href="#/messages/${u.id}" aria-label="${t('message')}">${ic('message-circle')}</a>`:''}</div></div>`}
+function vUsers(){const q=(S.q||'').toLowerCase().trim();const sug=suggestions(6);
+ let L2=allUsers().filter(u=>u.id!==ME);if(q)L2=L2.filter(u=>[u.name,L(u.role),bu(u.bu),...(u.skills||[]).map(tagL),...(u.interests||[]).map(tagL)].join(' ').toLowerCase().includes(q));
+ return `<h1>${t('community')}</h1><div class="mut mb">${allUsers().length} ${S.lang==='de'?'Profile':'profiles'}</div>
+ ${sug.length&&!q?`<h2>${t('suggest2')}</h2><div class="grid g3 mb">${sug.map(x=>pCard(x.u,`<div class="xs" style="margin-top:8px">${x.res.slice(0,2).map(whyTxt).join(' · ')}</div>`)).join('')}</div>`:''}
+ <h2>${t('allPeople')}</h2><input class="in mb" style="max-width:420px" placeholder="${t('searchPeople')}" data-filter="people" value="${esc(S.q)}">
+ <div class="grid g3">${L2.map(u=>pCard(u)).join('')||`<div class="empty">${t('none')}</div>`}</div>`}
+function vUser(id){const u=user(id);if(u.ghost)return `<div class="empty">404</div>`;const self=id===ME;const st=stats(id);
+ const list=self?S.ideas.filter(i=>i.author===id):st.mine;const cs=contactsOf(id).map(user).filter(x=>!x.ghost);
+ const B=[['bd1','star',st.mine.length>0],['bd2','inbox',st.mine.some(i=>i.route==='problem')],['bd3','thumb-up',st.rec>=10],['bd4','rocket',st.mine.some(i=>i.status==='poc')],['bd5','trophy',st.mine.some(i=>i.route==='challenge')],['bd6','medal',st.mine.some(i=>i.status==='implemented')],['bd7','bulb',st.sols.length>0]];
+ const mt=!self&&ME&&me()&&!me().ghost?matchOf(me(),u):null;
+ const K=(v,l)=>`<div class="kpi" style="padding:10px 14px;min-width:84px"><div class="v" style="font-size:24px">${v}</div><div class="l">${l}</div></div>`;
+ return `<div class="card"><div class="row wrapr" style="gap:18px;align-items:flex-start">${avatar(u,84)}<div style="flex:1;min-width:220px"><h1 style="margin:0">${esc(u.name)}</h1><div class="mut">${esc(L(u.role))} · ${esc(bu(u.bu))} · ${u.desk?t('pDesk'):t('pNon')}</div>${L(u.bio)?`<div style="margin-top:8px">${esc(L(u.bio))}</div>`:''}
+ <div class="row wrapr" style="margin-top:12px;gap:8px">${self?`<button class="btn" data-act="editprofile">${ic('edit')} ${t('editP')}</button><button class="btn ghost" data-act="switchprofile">${ic('refresh')} ${t('switchP')}</button><a class="btn ghost hide-d" href="#/hub">${ic('chart-bar')} ${t('hubM')}</a>`:connBtn(id)+msgBtn(id)}</div></div>
+ <div class="row wrapr" style="gap:8px">${K(st.pts,t('points'))}${K(st.mine.length,t('ideasN'))}${K(st.rec,t('received'))}${K(cs.length,t('contacts'))}</div></div>
+ <div class="grid g2" style="margin-top:16px;gap:12px"><div><b class="sm">${t('skills')}</b><div style="margin-top:6px">${tagList(u.skills,'s')||'<span class="xs mut">–</span>'}</div></div><div><b class="sm">${t('interests')}</b><div style="margin-top:6px">${tagList(u.interests,'i')||'<span class="xs mut">–</span>'}</div></div></div>
+ ${mt&&mt.res.length?`<div class="pill-note" style="margin-top:10px">${ic('users-group')} ${esc(u.name.split(' ')[0])}: ${mt.res.slice(0,3).map(whyTxt).join(' · ')}</div>`:''}</div>
+ <div class="grid side mt"><div><div class="card"><h3>${t('badges')}</h3><div class="row wrapr" style="gap:10px">${B.map(([k,n,on])=>`<div class="badge ${on?'on':''}"><div class="bi">${ic(n)}</div>${t(k)}</div>`).join('')}</div></div>
+ <h2 class="mt">${self?t('mine'):t('ideasN')}</h2><div class="grid" style="gap:10px">${list.length?list.map(ideaCard).join(''):`<div class="empty">${t('none')}</div>`}</div>
+ ${st.sols.length?`<h2 class="mt">${t('solutions')}</h2><div class="card">${st.sols.map(x=>`<div class="sol"><div style="flex:1"><div class="sm">${esc(L(x.t))}</div><a class="xs" style="color:var(--b)" href="#/idea/${x.idea.id}?to=sol">${esc(L(x.idea.title))}</a></div>${solVote(x)}</div>`).join('')}</div>`:''}</div>
+ <aside class="grid" style="align-content:start"><div class="card"><h3>${t('contacts')} (${cs.length})</h3>${cs.length?cs.map(c=>personRow(c)).join(''):`<div class="mut sm">${t('none')}</div>`}</div></aside></div>`}
+
+/* ---------- direct messages ---------- */
+function convos(){if(!ME)return [];const m={};(R.msgs||[]).forEach(x=>{if(x.from!==ME&&x.to!==ME)return;m[x.from===ME?x.to:x.from]=x});return Object.entries(m).sort((a,b)=>b[1].d.localeCompare(a[1].d))}
+function unreadWith(o){const rd=(((R.reads||{})[ME])||{})[o]||'';return (R.msgs||[]).filter(x=>x.from===o&&x.to===ME&&x.d>rd).length}
+function unreadTotal(){if(!ME)return 0;const rd=(R.reads||{})[ME]||{};return (R.msgs||[]).filter(x=>x.to===ME&&x.d>(rd[x.from]||'')).length}
+function clistHTML(w){const cv=convos();const others=[...contactsOf(ME||''),...allUsers().map(u=>u.id)].filter((x,k,a)=>x!==ME&&a.indexOf(x)===k).map(user).filter(u=>!u.ghost);
+ return `<div style="padding:12px;border-bottom:1px solid var(--bd)"><select class="in" data-newdm="1"><option value="">${t('newMsg')}</option>${others.map(u=>`<option value="${u.id}">${esc(u.name)} – ${esc(bu(u.bu))}</option>`).join('')}</select></div>
+ ${cv.length?cv.map(([o,x])=>{const u=user(o);const n=unreadWith(o);return `<a class="citem ${o===w?'on':''}" href="#/messages/${o}">${avatar(u,40)}<div style="flex:1;min-width:0"><div class="row" style="gap:6px"><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name)}</b><span class="xs mut">${ago(x.d)}</span></div><div class="pv">${x.from===ME?(S.lang==='de'?'Du: ':'You: '):''}${esc(x.t)}</div></div>${n?`<span class="chip o">${n}</span>`:''}</a>`}).join(''):`<div class="empty sm">${t('noMsgs')}</div>`}`}
+function threadMsgs(w){const ms=(R.msgs||[]).filter(x=>(x.from===ME&&x.to===w)||(x.from===w&&x.to===ME));
+ return ms.length?ms.map(x=>`<div class="msg ${x.from===ME?'me':'ai'}">${esc(x.t)}<div class="xs" style="opacity:.6;margin-top:3px">${ago(x.d)}</div></div>`).join(''):`<div class="empty">${t('startTalk')}</div>`}
+function threadHTML(w){if(!w)return `<div class="empty" style="margin:auto">${ic('messages')}<br>${t('pickChat')}</div>`;const o=user(w);
+ return `<div class="th"><a class="btn ghost hide-d" href="#/messages" style="padding:4px 6px">${ic('arrow-left')}</a>${uLink(w,avatar(o,36))}<div style="flex:1;min-width:0"><a href="#/user/${w}"><b>${esc(o.name)}</b></a><div class="xs mut">${esc(L(o.role))} · ${esc(bu(o.bu))}</div></div>${connBtn(w,1)}</div><div class="msgs" id="tmsgs" style="flex:1">${threadMsgs(w)}</div><form class="chatin" data-form="dm" data-to="${w}"><input class="in" name="m" placeholder="${t('msgPh')}" autocomplete="off" maxlength="1000"><button class="btn grn" aria-label="send">${ic('send')}</button></form>`}
+function vMessages(w){if(w&&user(w).ghost)w=null;
+ return `<h1>${t('messages')}</h1><div class="pill-note mb">${ic('info-circle')} ${t('msgNote')}</div><div class="chatwrap ${w?'inthread':''}"><div class="clist" id="clist">${clistHTML(w)}</div><div class="thread" id="thread">${threadHTML(w)}</div></div>`}
+function markRead(w){if(w&&ME&&unreadWith(w)>0)act({type:'read',u:ME,w})}
+function renderMessagesLive(){const w=route().parts[1];const cl=document.getElementById('clist');if(!cl){render();return}
+ const sel=cl.querySelector('select');if(!(sel&&document.activeElement===sel))cl.innerHTML=clistHTML(w);
+ const tm=document.getElementById('tmsgs');if(tm&&w){const h=threadMsgs(w);if(tm.innerHTML!==h){tm.innerHTML=h;tm.scrollTop=tm.scrollHeight}}markRead(w)}
+
+/* ---------- profile (no real login in this prototype) ---------- */
+function profileForm(edit){const u=edit&&ME?user(ME):{};const can=!!ME&&!user(ME).ghost;
+ const sel=(name,arr)=>`<div class="checks" data-max="6">${TAGS.map(([k])=>`<label class="ck ${(arr||[]).includes(k)?'on':''}"><input type="checkbox" name="${name}" value="${k}" ${(arr||[]).includes(k)?'checked':''}>${esc(tagL(k))}</label>`).join('')}</div>`;
+ return `<div class="card"><div class="row"><h2 style="flex:1;margin:0">${edit?t('editP'):t('welcome')}</h2>${can?`<button class="btn ghost" data-act="closeovl" aria-label="close">${ic('x')}</button>`:''}</div>${edit?'':`<div class="mut" style="margin-top:6px">${t('welcomeD')}</div>`}
+ <form data-form="profile" data-edit="${edit?1:0}"><div class="grid g2" style="gap:12px"><div><label class="f">${t('pName')}</label><input class="in" name="name" required minlength="2" maxlength="40" value="${esc(u.name||'')}"></div><div><label class="f">${t('pRole')}</label><input class="in" name="role" maxlength="60" value="${esc(L(u.role)||'')}"></div></div>
+ <div class="grid g2" style="gap:12px"><div><label class="f">${t('bu')}</label>${buSelect(u.bu)}</div><div><label class="f">${t('place')}</label><select class="in" name="desk"><option value="0">${t('pNon')}</option><option value="1" ${u.desk?'selected':''}>${t('pDesk')}</option></select></div></div>
+ <label class="f">${t('skills')} <span class="mut xs">(${t('pickTags')})</span></label>${sel('skills',u.skills)}
+ <label class="f">${t('interests')} <span class="mut xs">(${t('pickTags')})</span></label>${sel('interests',u.interests)}
+ <label class="f">${t('bio')}</label><textarea class="in" name="bio" maxlength="280" style="min-height:70px">${esc(L(u.bio)||'')}</textarea>
+ <div class="row wrapr mt"><span class="sp"></span><button class="btn big grn">${edit?t('pSave'):t('pCreate')}</button></div></form>
+ ${edit?'':`<div style="border-top:1px solid var(--bd);margin-top:18px;padding-top:14px"><div class="sm mut">${t('orDemo')}</div><div class="row wrapr" style="margin-top:8px;gap:8px"><select class="in" id="demosel" style="flex:1;min-width:200px">${USERS.map(x=>`<option value="${x.id}">${esc(x.name)} – ${esc(L(x.role))}</option>`).join('')}</select><button class="btn" data-act="usedemo">${t('useDemo')}</button></div></div>`}</div>`}
+function showProfile(edit){document.getElementById('ovl').innerHTML=`<div class="ovl">${profileForm(edit)}</div>`}
+function closeOvl(){document.getElementById('ovl').innerHTML=''}
+function needMe(){if(ME&&!user(ME).ghost)return true;showProfile(false);return false}
+
+/* ---------- picture field for submissions ---------- */
+function picField(){const p=S.pic;return `<label class="f">${t('picT')}</label><div class="mut xs" style="margin-bottom:8px">${t('picD')}</div><div class="picker"><label class="btn" style="height:56px;cursor:pointer">${ic('camera')} ${t('picUp')}<input type="file" accept="image/*" data-pic="1" style="display:none"></label><button type="button" data-act="pickill" data-v="" class="${!p?'on':''}"><span class="xs" style="font-weight:700">${t('picAuto')}</span></button>${ILL_PICK.map(k=>`<button type="button" data-act="pickill" data-v="${k}" class="${p&&p.ill===k?'on':''}" aria-label="${k}">${illus(k,k)}</button>`).join('')}</div>${p&&p.img?`<div class="row sm" style="margin-top:10px"><div class="pic" style="width:110px;height:72px;border-radius:10px"><img src="${esc(imgURL(p.img))}" alt=""></div><span>${ic('check')} ${esc(p.name||'')}</span><button type="button" class="btn ghost sm" data-act="pickill" data-v="">${ic('x')}</button></div>`:''}`}
+function refreshPicField(){const f=document.getElementById('picfield');if(f)f.innerHTML=picField()}
+
+function miniTrack(i){const k=STATUS.indexOf(i.status);return `<div class="row" style="gap:4px;margin-top:6px">${STATUS.map((s,j)=>`<span title="${t('st_'+s)}" style="height:6px;flex:1;border-radius:3px;background:${i.status==='declined'?'#e7b3ab':j<=k?(j===k?'var(--o)':'var(--g)'):'#e3e6eb'}"></span>`).join('')}<span class="xs mut" style="margin-left:6px;white-space:nowrap">${t('st_'+i.status)}</span></div>`}
+function wizard(){const w=S.wiz;let h='<div class="wiz">';
+ const crumbs=w.path.map(p=>`<span class="chip">${esc(p)}</span>`).join('');
+ if(crumbs)h+=`<div class="crumbs">${crumbs}</div>`;
+ const O=(act,icn,bg,fg,b,d)=>`<button class="opt" data-act="wiz" data-v="${act}"><span class="oi" style="background:${bg};color:${fg}">${ic(icn)}</span><span><b>${b}</b><span class="d">${d}</span></span></button>`;
+ if(w.step===1)h+=`<div class="wizq">1 · ${t('q1')}</div>${O('pb','alert-triangle','var(--ol)','var(--o)',t('q1a'),t('q1ad'))}${O('sol','bulb','var(--gl)','var(--g)',t('q1b'),t('q1bd'))}`;
+ else if(w.step===2)h+=`<div class="wizq">2 · ${t('q2')}</div>${O('small','tool','#eef0f3','#3b4456',t('q2a'),t('q2ad'))}${O('big','rocket','var(--bl)','var(--b)',t('q2b'),t('q2bd'))}`;
+ else if(w.step===3)h+=`<div class="wizq">3 · ${t('q3')}</div>${O('chy','trophy','var(--bl)','var(--b)',t('q3a'),'„'+t('chT')+'“')}${O('chn','bulb','var(--gl)','var(--g)',t('q3b'),t('toIDd'))}`;
+ else{const R={bv:['tool',t('toBV'),t('toBVd'),t('goBV'),'#/submit/bv','#3b4456'],pb:['inbox',t('toPB'),t('toPBd'),t('goPB'),'#/submit/problem','var(--o)'],ch:['trophy',t('toCH'),t('toCHd'),t('goCH'),'#/submit/challenge','var(--b)'],id:['bulb',t('toID'),t('toIDd'),t('goID'),'#/submit/idea','var(--g)']}[w.res];
+  h+=`<div class="xs mut" style="font-weight:700;letter-spacing:.5px">${t('route').toUpperCase()}</div><div class="row" style="margin:8px 0 6px"><span class="oi" style="width:46px;height:46px;border-radius:12px;background:${R[5]};color:#fff;display:flex;align-items:center;justify-content:center">${ic(R[0])}</span><b style="font-size:18px">${R[1]}</b></div><div class="mut">${R[2]}</div><div class="row wrapr mt"><a class="btn big grn" href="${R[4]}">${R[3]} ${ic('arrow-right')}</a></div>`}
+ h+=`<div class="row wrapr" style="margin-top:12px;gap:14px">${w.step>1?`<button class="btn ghost sm" data-act="wizback">${ic('chevron-left')} ${t('back')}</button><button class="btn ghost sm" data-act="wizreset">${t('restart')}</button>`:''}<a class="sm" style="color:var(--b);font-weight:650" href="#/submit/idea?ai=1">${ic('sparkles')} ${t('unsure')}</a></div></div>`;return h}
+function countdown(){const ms=Math.max(0,CH_END-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return `<div class="count"><div><b>${d}</b><span>${t('daysLeft')}</span></div><div><b>${h}</b><span>${t('hours')}</span></div></div>`}
+function chCard(compact){return `<div class="card" style="padding:0;overflow:hidden"><div style="background:linear-gradient(120deg,#2f5fd0,#5a3fc0);color:#fff;padding:18px"><div class="xs" style="font-weight:700;letter-spacing:.6px;opacity:.85">${t('active').toUpperCase()}</div><div style="font-size:19px;font-weight:800;margin:4px 0 10px">${t('chT')}</div><div class="row">${countdown()}<span class="sp"></span><a class="btn" href="#/challenge" style="background:#fff;border:0">${t('open')}</a></div></div></div>`}
+function vChannels(){const n=r=>S.ideas.filter(i=>r?r(i):1).length;
+ const C=(href,g,icn,title,d,stats)=>`<a class="chan" href="${href}"><div class="art" style="background:${g}">${ic(icn)}</div><div class="bd"><h3>${title}</h3><div class="mut" style="flex:1">${d}</div><div class="row sm mt" style="gap:16px">${stats}</div></div></a>`;
+ return `<h1>${t('channels')}</h1><div class="mut mb">${S.lang==='de'?'Drei Kanäle – einer für alle Mitarbeitenden, zwei für das Hub-Team.':'Three channels – one for all employees, two for the Hub team.'}</div><div class="grid g3">
+ ${C('#/channel/ideas','linear-gradient(135deg,#2d6a43,#6fb386)','bulb',t('chanIdeas'),t('chanIdeasD'),`<span>${ic('file-text')} <b>${t('ideasN')}: ${n()}</b></span><span>${ic('users')} <b>${t('members')}: 5.912</b></span>`)}
+ ${C('#/channel/startups','linear-gradient(135deg,#5a3fc0,#8d7be6)','building-store',t('chanSU'),t('chanSUD'),`<span>${ic('database')} <b>${t('entries')}: ${STARTUPS.length}</b></span><span>${ic('users')} <b>${t('members')}: 22</b></span>`)}
+ ${C('#/channel/projects','linear-gradient(135deg,#e8772e,#f5b26b)','rocket',t('chanPR'),t('chanPRD'),`<span>${ic('rocket')} <b>${t('projects')}: ${PROJECTS.length}</b></span><span>${ic('users')} <b>${t('members')}: 22</b></span>`)}
+ </div>`}
+function vIdeas(){const F=S.filters;let L2=S.ideas.filter(i=>F.tab==='all'||i.route===F.tab).filter(i=>F.status==='all'||i.status===F.status);
+ if(F.q){const q=F.q.toLowerCase();L2=L2.filter(i=>docText(i).toLowerCase().includes(q))}
+ L2.sort((a,b)=>F.sort==='top'?votes(b)-votes(a):b.date.localeCompare(a.date));
+ const tab=(k,l,n)=>`<button class="${F.tab===k?'on':''}" data-act="ftab" data-v="${k}">${l} <span class="chip xs">${n}</span></button>`;
+ const cnt=r=>S.ideas.filter(i=>r==='all'||i.route===r).length;
+ return `<div class="row wrapr mb"><div style="flex:1;min-width:240px"><h1>${t('chanIdeas')}</h1><div class="mut">${t('chanIdeasD')}</div></div><a class="btn org big" href="#/">${ic('plus')} ${t('submit')}</a></div>
+ <div class="tabs">${tab('all',t('all'),cnt('all'))}${tab('problem',t('pbox'),cnt('problem'))}${tab('challenge',t('ch'),cnt('challenge'))}${tab('idea',t('chIdeas'),cnt('idea'))}</div>
+ <div class="row wrapr mb"><input class="in" style="max-width:320px" placeholder="${t('search')}" data-filter="q" value="${esc(F.q)}"><select class="in" style="width:auto" data-filter="status"><option value="all">${t('filterAll')}</option>${[...STATUS,'declined'].map(s=>`<option value="${s}" ${F.status===s?'selected':''}>${t('st_'+s)}</option>`).join('')}</select><select class="in" style="width:auto" data-filter="sort"><option value="new" ${F.sort==='new'?'selected':''}>${t('sortNew')}</option><option value="top" ${F.sort==='top'?'selected':''}>${t('sortTop')}</option></select></div>
+ <div class="grid" style="gap:10px">${L2.length?L2.map(ideaCard).join(''):`<div class="empty">${t('none')}</div>`}</div>`}
+function vIdea(id){const i=idea(id);if(!i)return `<div class="empty">404</div>`;const u=i.anon?{anon:1,name:S.lang==='de'?'Anonym':'Anonymous',id:'x'}:user(i.author);
+ const k=STATUS.indexOf(i.status);const dec=i.status==='declined';
+ const steps=['tr1','tr2','tr3','tr4','tr5'].map((s,j)=>{let c='';if(dec){c=j<2?'done':j===2?'x':''}else c=j<k?'done':j===k?'cur':'';return `<div class="tstep ${c}"><div class="dot">${c==='done'?ic('check'):c==='x'?ic('x'):(j+1)}</div><span>${j===2&&dec?t('st_declined'):t(s)}</span></div>`}).join('');
+ const sims=similarTo(docText(i),i.id,.2);const ms=milestones(i);const done=ms.filter(m=>m[1]).length;
+ const sus=(i.startups||[]).map(s=>STARTUPS.find(x=>x.id===s)).filter(Boolean);
+ return `<a class="btn ghost sm" href="#/ideas" style="padding-left:0">${ic('arrow-left')} ${t('chanIdeas')}</a>
+ <div class="grid side mt0" style="margin-top:8px"><div>
+ <div class="card">${pic(i,'banner')}<div class="row wrapr" style="gap:6px">${routechip(i.route)}${stchip(i.status)}${i.route==='challenge'?`<a class="chip" href="#/challenge">${ic('trophy')} ${esc(t('chT'))}</a>`:''}</div>
+ <h1 style="margin-top:10px">${esc(L(i.title))}</h1>
+ <div class="row sm mut">${i.anon?avatar(u,30):`<a href="#/user/${u.id}">${avatar(u,30)}</a>`}<span>${t('by')} <b style="color:var(--ink)">${esc(u.name)}</b> · ${esc(bu(i.bu))} · ${t('on')} ${fmtD(i.date)}</span><span class="sp"></span><button class="vote ${voted(i.id)?'on':''}" data-act="vote" data-id="${i.id}" style="flex-direction:row;gap:8px;padding:8px 14px">${ic('thumb-up')} ${t('like')} · ${votes(i)}</button></div>
+ <h3 class="mt">${t('statusT')}</h3><div class="tracker">${steps}</div>
+ ${dec&&i.feedback?`<div class="insight mt" style="border-color:var(--b);background:var(--bl)"><b>${ic('message-2')} ${t('feedback')}</b><div style="margin-top:4px">${esc(L(i.feedback))}</div></div>`:''}
+ <h3 class="mt">${t('fProblem')}</h3><div>${esc(L(i.problem))}</div>
+ ${L(i.solution)?`<h3 class="mt">${t('fSolution')}</h3><div>${esc(L(i.solution))}</div>`:''}
+ ${L(i.area)?`<h3 class="mt">${t('fArea')}</h3><div class="row sm">${ic('map-pin')} ${esc(L(i.area))}</div>`:''}
+ ${(i.benefits||[]).length?`<h3 class="mt">${t('fBenefit')}</h3><div class="row wrapr" style="gap:6px">${i.benefits.map(b=>`<span class="chip g">${t('b_'+b)}</span>`).join('')}</div>`:''}
+ ${(i.depts||[]).length?`<h3 class="mt">${t('tagged')}</h3><div class="row wrapr" style="gap:6px">${i.depts.map(d=>`<span class="chip b">${ic('at')}${esc(d)} · ${ic('bell')} ${t('notified')}</span>`).join('')}</div>`:''}
+ </div>
+ ${i.route==='problem'?`<div class="card mt" id="sol" style="border-top:4px solid var(--o)"><h3>${ic('bulb')} ${t('solutions')} (${solutions(i).length})</h3>${solutions(i).sort((a,b)=>b.n-a.n).map(x=>{const su=user(x.u);return `<div class="sol"><a href="#/user/${su.id}">${avatar(su,34)}</a><div style="flex:1;min-width:0"><b class="sm">${esc(su.name)}</b> <span class="xs mut">${ago(x.d)}</span><div style="margin-top:2px">${esc(L(x.t))}</div></div>${solVote(x)}</div>`}).join('')||`<div class="mut sm">${t('solNone')}</div>`}
+ <form class="mt" data-form="solution" data-id="${i.id}"><textarea class="in" name="t" required maxlength="1000" placeholder="${t('solPh')}" style="min-height:70px"></textarea><div class="row" style="margin-top:8px"><span class="sp"></span><button class="btn org">${ic('bulb')} ${t('solPost')}</button></div></form></div>`:''}
+ <div class="card mt" id="c"><h3>${t('comments')} (${comments(i).length})</h3>${comments(i).map(c=>{const cu=user(c.u);return `<div class="comment"><a href="#/user/${cu.id}">${avatar(cu,30)}</a><div><b class="sm">${esc(cu.name)}</b> <span class="xs mut">${c.d.length>10?ago(c.d):fmtD(c.d)}</span><div class="sm">${esc(L(c.t))}</div></div></div>`}).join('')}
+ <form class="row mt" data-form="comment" data-id="${i.id}"><input class="in" name="c" placeholder="${t('addC')}" required><button class="btn grn">${t('post')}</button></form></div>
+ </div><aside class="grid" style="align-content:start">
+ <div class="card"><h3>${t('docProg')}</h3>${progressBox(ms)}</div>
+ ${sus.length?`<div class="card"><h3>${t('linkedSU')}</h3>${sus.map(s=>`<a href="#/channel/startups" class="lead"><span class="startup"><span class="logo" style="width:36px;height:36px;font-size:13px;background:${avc(s.id)}">${s.name.slice(0,2).toUpperCase()}</span></span><span style="flex:1"><b>${s.name}</b><div class="xs mut">${esc(L(s.field))}</div></span><span class="chip">${t('sc_'+s.st)}</span></a>`).join('')}</div>`:''}
+ <div class="card"><h3>${ic('sparkles')} ${t('similar')}</h3>${sims.length?sims.map(x=>`<a class="lead" href="#/idea/${x.i.id}"><span style="flex:1" class="sm"><b>${esc(L(x.i.title))}</b></span><span class="chip ${x.s>.4?'r':'y'}">${Math.round(x.s*100)}%</span></a>`).join(''):`<div class="mut sm">${t('dupNone')}</div>`}</div>
+ </aside></div>`}
+function milestones(d){const g=x=>typeof x==='object'?L(x):(x||'');return [[t('ms6'),g(d.title).trim().split(/\s+/).length>=4],[t('ms1'),g(d.problem).length>=40],[t('ms2'),g(d.solution).length>=20],[t('ms3'),(d.benefits||[]).length>0],[t('ms4'),!!d.feas],[t('ms5'),(d.depts||[]).length>0]]}
+function progressBox(ms){const done=ms.filter(m=>m[1]).length;const pct=Math.round(done/ms.length*100);const lv=pct>=100?3:pct>=50?2:pct>0?1:0;
+ return `<div class="row"><b style="font-size:26px">${pct}%</b><span class="sp"></span><span class="chip ${lv===3?'g':lv===2?'b':'o'}">${ic(lv===3?'rocket':lv===2?'edit':'flame')} ${lv?t('lvl'+lv):t('lvl1')}</span></div><div class="bar mt0" style="margin:8px 0 12px"><i style="width:${pct}%"></i></div>${ms.map(m=>`<div class="row sm" style="margin:5px 0;color:${m[1]?'var(--ink)':'var(--mut)'}"><span style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:${m[1]?'var(--g)':'#eceef2'};color:#fff">${m[1]?ic('check'):''}</span>${m[0]}</div>`).join('')}<div class="row" style="justify-content:space-around;margin-top:12px">${[['flame',1],['edit',2],['rocket',3]].map(([n,l])=>`<div class="badge ${lv>=l?'on':''}"><div class="bi">${ic(n)}</div>${t('lvl'+l)}</div>`).join('')}</div>`}
+function demoFields(){return `<details class="demo"><summary>${ic('lock')} ${t('demoT')}</summary><div class="mut sm" style="margin:6px 0">${t('demoD')}</div><div class="grid g3" style="gap:10px"><div><label class="f">${t('gender')}</label><select class="in" name="gender"><option value="">–</option><option value="f">${t('gF')}</option><option value="m">${t('gM')}</option><option value="d">${t('gD')}</option><option value="n">${t('gN')}</option></select></div><div><label class="f">${t('work')}</label><select class="in" name="work"><option value="">–</option><option value="ft">${t('wFT')}</option><option value="pt">${t('wPT')}</option><option value="sh">${t('wSH')}</option></select></div><div><label class="f">${t('place')}</label><select class="in" name="place"><option value="">–</option><option value="desk">${t('pDesk')}</option><option value="non">${t('pNon')}</option></select></div></div></details>`}
+function buSelect(def){const d=def||(ME&&user(ME).bu)||'gh';return `<select class="in" name="bu">${BUS.map(b=>`<option value="${b.id}" ${b.id===d?'selected':''}>${esc(L(b))}</option>`).join('')}</select>`}
+function vProblem(){return `<div style="max-width:720px;margin:0 auto"><a class="btn ghost sm" href="#/" style="padding-left:0">${ic('arrow-left')} ${t('home')}</a>
+ <div class="card" style="border-top:5px solid var(--o)"><div class="row"><span class="opt" style="all:unset"><span class="oi" style="width:52px;height:52px;border-radius:14px;background:var(--ol);color:var(--o);display:flex;align-items:center;justify-content:center">${ic('inbox')}</span></span><div><h1 style="margin:0">${t('pbTitle')}</h1><div class="mut">${t('pbSub')}</div></div></div>
+ <form data-form="problem" class="mt"><label class="f">${S.lang==='de'?'Was ist das Problem?':'What is the problem?'}</label><textarea class="in" name="problem" maxlength="280" required placeholder="${t('pbPh')}" data-dup="1" data-count="1" style="min-height:120px;font-size:16px"></textarea><div class="row xs mut"><span id="cnt">0 / 280</span><span class="sp"></span><span>${ic('device-mobile')} ${S.lang==='de'?'Optimiert fürs Handy':'Optimised for phones'}</span></div>
+ <div id="dupbox"></div>
+ <div class="grid g2" style="gap:12px"><div><label class="f">${t('where')}</label><input class="in" name="area" placeholder="${S.lang==='de'?'z. B. Gate C, Gepäckhalle':'e.g. gate C, baggage hall'}"></div><div><label class="f">${t('bu')}</label>${buSelect()}</div></div>
+ <div id="picfield">${picField()}</div>
+ <label class="ck mt" style="margin-top:12px"><input type="checkbox" name="anon"> ${ic('eye-off')} ${t('anon')}</label>
+ ${demoFields()}
+ <button class="btn big org block mt">${ic('send')} ${t('send')}</button></form></div></div>`}
+function vBV(){return `<div style="max-width:720px;margin:0 auto"><a class="btn ghost sm" href="#/" style="padding-left:0">${ic('arrow-left')} ${t('home')}</a><div class="card" style="border-top:5px solid #3b4456"><h1>${t('bvTitle')}</h1><div class="mut">${t('bvSub')}</div>
+ <form data-form="bv" class="mt"><label class="f">${t('fTitle')}</label><input class="in" name="title" required placeholder="${S.lang==='de'?'z. B. Fehlendes Hinweisschild bei Stand 34':'e.g. Missing sign at stand 34'}"><label class="f">${S.lang==='de'?'Beschreibung':'Description'}</label><textarea class="in" name="desc" required></textarea><label class="f">${t('bu')}</label>${buSelect()}<label class="f">${t('photo')}</label><input class="in" type="file" accept="image/*"><button class="btn big pri block mt">${ic('send')} ${t('submitBV')}</button></form>
+ <div class="pill-note mt">${ic('info-circle')} ${S.lang==='de'?'Im Echtbetrieb übergibt NOSCO den Vorschlag automatisch an das BV – und umgekehrt landen große Ideen aus dem BV in NOSCO.':'In production, NOSCO hands the suggestion to the BV automatically – and big ideas from the BV move into NOSCO.'}</div></div></div>`}
+function vSubmit(kind,ai){const d=S.draft;const ch=kind==='challenge';const g=k=>esc(d[k]||'');
+ const benefits=['time','cost','safety','ease','pax','green'];
+ return `<a class="btn ghost sm" href="#/" style="padding-left:0">${ic('arrow-left')} ${t('home')}</a>
+ <div class="grid side" style="margin-top:6px"><div><div class="card" style="border-top:5px solid ${ch?'var(--b)':'var(--g)'}">
+ ${ch?`<span class="chip b">${ic('trophy')} ${t('chT')}</span>`:`<span class="chip g">${ic('bulb')} ${t('chanIdeas')}</span>`}
+ <h1 style="margin-top:8px">${ch?t('submitCh'):t('submitIdea')}</h1>
+ <form data-form="idea" data-kind="${kind}" id="ideaform">
+ <label class="f">${t('fTitle')}</label><input class="in" name="title" required value="${g('title')}" data-dup="1" data-prog="1">
+ <label class="f">${t('fProblem')}</label><div class="mention"><textarea class="in" name="problem" required data-dup="1" data-prog="1" data-mention="1">${g('problem')}</textarea></div>
+ <label class="f">${t('fSolution')}</label><div class="mention"><textarea class="in" name="solution" data-prog="1" data-mention="1">${g('solution')}</textarea></div>
+ <div id="dupbox"></div>
+ <div class="grid g2" style="gap:12px"><div><label class="f">${t('fArea')}</label><input class="in" name="area" value="${g('area')}"></div><div><label class="f">${t('bu')}</label>${buSelect()}</div></div>
+ <div id="picfield">${picField()}</div>
+ <label class="f">${t('fBenefit')}</label><div class="checks">${benefits.map(b=>`<label class="ck ${(d.benefits||[]).includes(b)?'on':''}"><input type="checkbox" name="benefits" value="${b}" data-prog="1" ${(d.benefits||[]).includes(b)?'checked':''}>${t('b_'+b)}</label>`).join('')}</div>
+ <label class="f">${t('fFeas')}</label><div class="checks">${['E','M','C'].map(f=>`<label class="ck ${d.feas===f?'on':''}"><input type="radio" name="feas" value="${f}" data-prog="1" ${d.feas===f?'checked':''}>${t('feas'+f)}</label>`).join('')}</div>
+ <label class="f">${t('fDept')} <span class="mut xs">${t('fDeptD')}</span></label><div class="checks" id="depts">${DEPTS.map(x=>`<label class="ck ${(d.depts||[]).includes(x.k)?'on':''}"><input type="checkbox" name="depts" value="${x.k}" data-prog="1" ${(d.depts||[]).includes(x.k)?'checked':''}>@${x.k}</label>`).join('')}</div>
+ ${demoFields()}
+ <button class="btn big ${ch?'pri':'grn'} block mt">${ic('send')} ${ch?t('submitCh'):t('submitIdea')}</button>
+ </form></div></div>
+ <aside class="grid" style="align-content:start"><div class="card"><h3>${t('docProg')}</h3><div id="prog">${progressBox(milestones(d))}</div></div>${chatBox(ai)}</aside></div>`}
+function chatBox(){if(!S.chat.length)S.chat=[{a:1,t:t('aiHello')}];return `<div class="chat" id="chat"><div class="chathead"><div class="row"><b>${ic('sparkles')} ${t('aiTitle')}</b></div><div class="xs" style="opacity:.85">${t('aiSub')}</div></div><div class="msgs" id="msgs">${S.chat.map(m=>`<div class="msg ${m.a?'ai':'me'}">${esc(m.t)}</div>`).join('')}</div><form class="chatin" data-form="chat"><input class="in" name="m" placeholder="${t('aiPh')}" autocomplete="off"><button class="btn grn" aria-label="send">${ic('send')}</button></form><div class="xs mut" style="padding:0 12px 10px">${ic('info-circle')} ${t('aiNote')}${S.chatStage>=1?` · <a href="#" data-act="aifill" style="color:var(--b);font-weight:700">${t('aiFill')}</a>`:''}</div></div>`}
+function vStartups(){return `<div class="row wrapr mb"><div style="flex:1;min-width:240px"><h1>${t('chanSU')}</h1><div class="mut">${t('chanSUD')}</div></div><button class="btn" disabled title="Hub">${ic('lock')} ${t('addSU')}</button></div>
+ <div class="grid g2">${STARTUPS.map(s=>`<div class="card startup"><div class="row"><span class="logo" style="background:${avc(s.id)}">${s.name.slice(0,2).toUpperCase()}</span><div style="flex:1"><b style="font-size:17px">${s.name}</b> <span class="xs mut">${s.c}</span><div class="sm mut">${esc(L(s.field))}</div></div><span class="chip ${s.st==='pilot'?'g':s.st==='contacted'?'b':''}">${t('sc_'+s.st)}</span></div><div class="sm mt0" style="margin-top:10px">${esc(L(s.desc))}</div>
+ <div class="row sm" style="margin-top:12px"><span class="mut">${t('trl')}</span><span class="trl">${[...Array(9)].map((_,k)=>`<i class="${k<s.trl?'on':''}"></i>`).join('')}</span><b>${s.trl}/9</b><span class="sp"></span><button class="btn sm" data-act="toast" data-msg="${t('pitch')}: demo">${ic('file-text')} ${t('pitch')}</button></div>
+ ${s.ideas.length?`<div class="sm" style="margin-top:10px"><b>${ic('link')} ${t('linkedIdeas')}:</b> ${s.ideas.map(id=>idea(id)?`<a href="#/idea/${id}" style="color:var(--b)">${esc(L(idea(id).title))}</a>`:'').join(' · ')}</div>`:''}</div>`).join('')}</div>`}
+function vProjects(){const stg=t('stages');const cnt=k=>PROJECTS.filter(p=>p.s===k).length;
+ return `<div class="row wrapr mb"><div style="flex:1;min-width:240px"><h1>${t('chanPR')}</h1><div class="mut">${t('chanPRD')}</div></div></div>
+ <div class="stepper mb"><button class="${S.stage==='all'?'on':''}" data-act="stage" data-v="all">${t('all')} <span class="n">${PROJECTS.length}</span></button>${stg.map((s,k)=>`<button class="${S.stage===k?'on':''}" data-act="stage" data-v="${k}">${k+1} · ${s} <span class="n">${cnt(k)}</span></button>`).join('')}</div>
+ <div class="kanban">${stg.map((s,k)=>S.stage!=='all'&&S.stage!==k?'':`<div class="col"><h4><span>${k+1} · ${s}</span><span class="chip">${cnt(k)}</span></h4>${PROJECTS.filter(p=>p.s===k).map(p=>{const o=user(p.o);return `<div class="pcard"><b>${esc(L(p.t))}</b><div class="row xs mut">${avatar(o,22)} ${esc(o.name)} · ${esc(bu(p.bu))}</div><div class="bar" style="height:6px;margin:10px 0 6px"><i style="width:${p.p}%"></i></div><div class="xs"><span class="mut">${t('next')}:</span> ${esc(L(p.n))}</div>${p.idea?`<a class="xs" style="color:var(--b);display:block;margin-top:6px" href="#/idea/${p.idea}">${ic('bulb')} ${S.lang==='de'?'Ursprüngliche Idee':'Original idea'}</a>`:''}</div>`}).join('')||`<div class="xs mut" style="padding:8px">–</div>`}</div>`).join('')}</div>`}
+/* dashboard figures computed from the entries in this prototype */
+function agg(){const byBU={};S.ideas.forEach(i=>byBU[i.bu]=(byBU[i.bu]||0)+1);(R.bv||[]).forEach(x=>byBU[x.bu||'gh']=(byBU[x.bu||'gh']||0)+1);
+ const routes={idea:0,problem:0,challenge:0};S.ideas.forEach(i=>routes[i.route]++);
+ const withDemo=S.ideas.filter(i=>i.demo&&(i.demo.gender||i.demo.work||i.demo.place));
+ const cnt=(k)=>{const o={};withDemo.forEach(i=>{const v=i.demo[k];if(v)o[v]=(o[v]||0)+1});return o};
+ return {byBU,routes,bv:(R.bv||[]).length,total:S.ideas.length+(R.bv||[]).length,withDemo:withDemo.length,gender:cnt('gender'),work:cnt('work'),place:cnt('place')}}
+function vHub(){const A=agg();const tab=S.hubTab;
+ return `<div class="row wrapr mb"><div style="flex:1;min-width:240px"><h1>${t('hub')}</h1><div class="mut">${S.lang==='de'?'Nur für das Digital Innovation Hub-Team · berechnet aus den Einträgen in diesem Prototyp':'For the Digital Innovation Hub team only · calculated from the entries in this prototype'}</div></div></div>
+ <div class="tabs"><button class="${tab==='analytics'?'on':''}" data-act="hubtab" data-v="analytics">${ic('chart-bar')} ${t('anaT')}</button><button class="${tab==='ai'?'on':''}" data-act="hubtab" data-v="ai">${ic('sparkles')} ${t('aiT')}</button></div>
+ ${tab==='analytics'?hubAnalytics(A):hubAI()}`}
+function hubAnalytics(A){const de=S.lang==='de';const max=Math.max(1,...Object.values(A.byBU));
+ const bars=Object.entries(A.byBU).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hbar"><span>${esc(bu(k))}</span><span class="tr"><i style="width:${v/max*100}%;background:var(--g)"></i></span><b>${v}</b></div>`).join('');
+ const routes=[[t('chIdeas'),A.routes.idea,'#2d6a43'],[t('pbox'),A.routes.problem,'#e8772e'],[t('ch'),A.routes.challenge,'#2f5fd0'],['BV',A.bv,'#7f8c8d']];const tot=Math.max(1,routes.reduce((s,r)=>s+r[1],0));let acc=0;const cg=routes.map(r=>{const s0=acc;acc+=r[1]/tot*100;return `${r[2]} ${s0}% ${acc}%`}).join(',');
+ const dist=(title,obj,labels)=>{const sum=Object.values(obj).reduce((a,b)=>a+b,0);return `<div style="margin-bottom:14px"><b class="sm">${title}</b>${sum?labels.map(([k,l])=>{const v=obj[k]||0;return `<div class="hbar"><span>${l}</span><span class="tr"><i style="width:${v/sum*100}%;background:var(--b)"></i></span><b>${v}</b></div>`}).join(''):`<div class="xs mut" style="margin-top:4px">${de?'Noch keine Angaben.':'No answers yet.'}</div>`}</div>`};
+ return `<div class="grid g4 mb"><div class="kpi"><div class="v">${A.total}</div><div class="l">${de?'Einreichungen gesamt':'Total submissions'}</div></div><div class="kpi"><div class="v">${A.routes.problem}</div><div class="l">${t('pbox')}</div></div><div class="kpi"><div class="v">${A.routes.challenge}</div><div class="l">${de?'Challenge-Beiträge':'Challenge entries'}</div></div><div class="kpi"><div class="v">${A.withDemo}</div><div class="l">${de?'mit freiwilligen Angaben':'with optional details'}</div></div></div>
+ <div class="grid g2"><div class="card"><h3>${t('byBU')}</h3>${bars}</div>
+ <div class="card"><h3>${t('routeMix')}</h3><div class="row wrapr" style="gap:24px"><div class="donut" style="background:conic-gradient(${cg})"></div><div>${routes.map(r=>`<div class="lg"><i style="background:${r[2]}"></i>${r[0]} · <b>${r[1]}</b></div>`).join('')}</div></div></div></div>
+ <div class="card mt"><h3>${ic('users')} ${de?'Wer reicht ein? (freiwillige Angaben)':'Who submits? (optional details)'}</h3><div class="mut sm mb">${de?'Aus den freiwilligen Feldern beim Einreichen. Zeigt dem Hub, welche Gruppen wenig einreichen.':'From the optional fields when submitting. Shows the Hub which groups submit little.'}</div><div class="grid g3">
+ ${dist(t('gender'),A.gender,[['f',t('gF')],['m',t('gM')],['d',t('gD')],['n',t('gN')]])}${dist(t('work'),A.work,[['ft',t('wFT')],['pt',t('wPT')],['sh',t('wSH')]])}${dist(t('place'),A.place,[['desk',t('pDesk')],['non',t('pNon')]])}</div></div>`}
+function hubAI(){if(!S.screened)return `<div class="card" style="text-align:center;padding:40px"><div style="width:70px;height:70px;border-radius:20px;background:var(--bl);color:var(--b);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">${ic('robot')}</div><h2>${t('aiT')}</h2><div class="mut" style="max-width:560px;margin:0 auto 18px">${t('aiExplain')}</div><button class="btn big pri" data-act="screen" id="screenbtn">${ic('sparkles')} ${t('runAI')}</button></div>`;
+ const R=screen();
+ return `<div class="pill-note mb">${ic('info-circle')} ${t('aiExplain')}</div>
+ <h2>${t('clusters')} <span class="chip">${R.clusters.length}</span></h2><div class="grid g3 mb">${R.clusters.map((c,k)=>`<div class="cluster"><div class="row"><span class="chip d">#${k+1}</span><b style="flex:1">${c.kw.slice(0,3).join(' · ')}</b><span class="chip">${c.ideas.length}</span></div>${c.ideas.map(i=>`<a class="lead sm" href="#/idea/${i.id}"><span style="flex:1">${esc(L(i.title))}</span>${stchip(i.status)}</a>`).join('')}</div>`).join('')}</div>
+ <h2>${t('dups')} <span class="chip r">${R.pairs.length}</span></h2><div class="grid mb" style="gap:10px">${R.pairs.map(p=>`<div class="card row wrapr" style="padding:12px 14px"><span class="chip r">${t('sim')} ${Math.round(p.s*100)}%</span><a href="#/idea/${p.a.id}" style="flex:1;min-width:200px" class="sm"><b>${esc(L(p.a.title))}</b></a>${ic('git-merge')}<a href="#/idea/${p.b.id}" style="flex:1;min-width:200px" class="sm"><b>${esc(L(p.b.title))}</b></a><button class="btn sm" data-act="toast" data-msg="${t('merge')} ✓ (demo)">${t('merge')}</button><button class="btn sm ghost" data-act="toast" data-msg="${t('keep')} ✓ (demo)">${t('keep')}</button></div>`).join('')}</div>
+ <h2>${t('triage')}</h2><div class="card">${S.ideas.filter(i=>i.status==='submitted'||i.status==='screening').map(i=>{const [r,c]=triage(i);return `<div class="lead"><span style="flex:1"><a href="#/idea/${i.id}"><b>${esc(L(i.title))}</b></a><div class="xs mut">${routechip(i.route)} ${esc(bu(i.bu))}</div></span><span class="sm">${t('suggest')}: <b>${r}</b></span><span class="chip">${t('conf')} ${Math.round(c*100)}%</span></div>`}).join('')}</div>`}
+
+/* ---------- router ---------- */
+function route(){const h=(location.hash||'#/').slice(1);const [p,qs]=h.split('?');const parts=p.split('/').filter(Boolean);return {parts,qs:new URLSearchParams(qs||'')}}
+function updateHeader(){const r=route().parts[0]||'';
+ const nav=({'':'home',channels:'channels',channel:'channels',ideas:'ideas',idea:'ideas',challenge:'challenge',users:'users',user:route().parts[1]===ME?'profile':'users',hub:'hub',messages:'messages',submit:'submit'})[r]||'home';
+ document.getElementById('nav').innerHTML=[['home','#/'],['channels','#/channels'],['ideas','#/ideas'],['challenge','#/challenge'],['users','#/users'],['hub','#/hub']].map(([k,h])=>`<a href="${h}" class="${nav===k?'on':''}">${t(k)}</a>`).join('');
+ const un=unreadTotal();const dot=un?`<span class="dot">${un>9?'9+':un}</span>`:'';
+ document.getElementById('tabbar').innerHTML=[['home','#/','home'],['ideas','#/ideas','bulb'],['submit','','plus'],['users','#/users','users'],['messages','#/messages','message-circle']].map(([k,h,n])=>k==='submit'?`<a class="plus" href="#/submit/problem" aria-label="${t('submit')}"><span class="c">${ic('plus')}</span></a>`:`<a href="${h}" class="${nav===k?'on':''}"><span style="position:relative">${ic(n)}${k==='messages'?dot:''}</span><span>${t(k)}</span></a>`).join('');
+ document.getElementById('msgbtn').innerHTML=ic('message-circle')+dot;document.getElementById('msgbtn').title=t('messages');
+ document.getElementById('langbtn').textContent=S.lang==='de'?'EN':'DE';document.documentElement.lang=S.lang;
+ const m=ME?user(ME):null;document.getElementById('meav').innerHTML=m&&!m.ghost?avatar(m,34):`<span class="av" style="background:rgba(255,255,255,.2)">${ic('user')}</span>`;
+ document.getElementById('chstrip').innerHTML=chStrip();
+ document.getElementById('protomode').textContent=API.ready?(API.remote?t('modeShared'):t('modeLocal')):'';
+ document.getElementById('ft').innerHTML=`${t('footer')}${API.ready&&!API.remote?` · <a href="#" data-act="reset" style="text-decoration:underline">${t('reset')}</a>`:''}`}
+function render(){const {parts,qs}=route();const a=document.getElementById('app');let v='';
+ const r=parts[0]||'';
+ if(!r)v=vHome();
+ else if(r==='channels')v=vChannels();
+ else if(r==='channel')v=parts[1]==='startups'?vStartups():parts[1]==='projects'?vProjects():vIdeas();
+ else if(r==='ideas')v=vIdeas();
+ else if(r==='idea')v=vIdea(parts[1]);
+ else if(r==='submit'){const k=parts[1];v=k==='problem'?vProblem():k==='bv'?vBV():vSubmit(k==='challenge'?'challenge':'idea',qs.get('ai'))}
+ else if(r==='challenge')v=vChallenge();
+ else if(r==='users')v=vUsers();
+ else if(r==='user')v=vUser(parts[1]);
+ else if(r==='me'){if(ME&&!user(ME).ghost){location.replace('#/user/'+ME);return}v=vHome();setTimeout(()=>showProfile(false),0)}
+ else if(r==='messages'){if(!ME||user(ME).ghost){v=`<div class="empty">${t('noMsgs')}</div>`;setTimeout(()=>showProfile(false),0)}else v=vMessages(parts[1])}
+ else if(r==='hub')v=vHub();
+ else v=vHome();
+ a.innerHTML=v;updateHeader();
+ if(r==='submit'&&qs.get('ai')){const c=document.getElementById('chat');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})}
+ if(r==='idea'&&qs.get('to')){const x=document.getElementById(qs.get('to'));if(x)setTimeout(()=>x.scrollIntoView({behavior:'smooth',block:'start'}),30)}
+ if(r==='messages'){const tm=document.getElementById('tmsgs');if(tm)tm.scrollTop=tm.scrollHeight;markRead(parts[1])}
+ const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight;}
+window.addEventListener('hashchange',()=>{render();const r=route();if(!(r.parts[0]==='idea'&&r.qs.get('to')))window.scrollTo(0,0)});
+
+/* ---------- interactions ---------- */
+function toast(msg){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function nextId(){return 'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const act0=el.dataset.act;
+ if(['vote','wiz','wizback','wizreset','lang','ftab','stage','hubtab','screen','toast','aifill','reset','mention','connect','feedtab','more','fact','editprofile','switchprofile','closeovl','usedemo','pickill'].includes(act0))e.preventDefault();
+ if(act0==='vote'){e.stopPropagation();if(!needMe())return;const id=el.dataset.id;act({type:'vote',ref:id,u:ME,on:!voted(id)});liveOrRender()}
+ else if(act0==='connect'){if(!needMe())return;const on=el.dataset.on==='1';act({type:'connect',a:ME,b:el.dataset.id,on});if(on)toast(t('connected')+' ✓');liveOrRender()}
+ else if(act0==='lang'){S.lang=S.lang==='de'?'en':'de';pref.lang=S.lang;lsSet(LSPREF,pref);render();if(document.getElementById('ovl').innerHTML)showProfile(document.querySelector('[data-form=profile]').dataset.edit==='1')}
+ else if(act0==='wiz'){const v=el.dataset.v,w=S.wiz;const lbl=el.querySelector('b').textContent;w.path.push(lbl);w.hist=(w.hist||[]);w.hist.push(w.step);
+  if(v==='pb'){w.step=9;w.res='pb'}else if(v==='sol')w.step=2;else if(v==='small'){w.step=9;w.res='bv'}else if(v==='big')w.step=3;else if(v==='chy'){w.step=9;w.res='ch'}else{w.step=9;w.res='id'}render()}
+ else if(act0==='wizback'){const w=S.wiz;w.step=(w.hist||[]).pop()||1;w.path.pop();render()}
+ else if(act0==='wizreset'){S.wiz={step:1,path:[]};render()}
+ else if(act0==='ftab'){S.filters.tab=el.dataset.v;render()}
+ else if(act0==='feedtab'){S.feed=el.dataset.v;render()}
+ else if(act0==='more'){S.feedN=(S.feedN||20)+20;liveOrRender()}
+ else if(act0==='fact'){S.factIx++;const b=document.getElementById('factbox');if(b)b.outerHTML=factBox()}
+ else if(act0==='stage'){S.stage=el.dataset.v==='all'?'all':+el.dataset.v;render()}
+ else if(act0==='hubtab'){S.hubTab=el.dataset.v;render()}
+ else if(act0==='screen'){el.disabled=true;el.innerHTML=ic('sparkles')+' '+t('running');setTimeout(()=>{S.screened=true;render()},1100)}
+ else if(act0==='toast'){toast(el.dataset.msg)}
+ else if(act0==='aifill'){aiFill()}
+ else if(act0==='editprofile'){showProfile(true)}
+ else if(act0==='switchprofile'){showProfile(false)}
+ else if(act0==='closeovl'){closeOvl()}
+ else if(act0==='usedemo'){ME=document.getElementById('demosel').value;lsSet(LSME,ME);closeOvl();render();toast(user(ME).name+' ✓')}
+ else if(act0==='pickill'){S.pic=el.dataset.v?{ill:el.dataset.v}:null;refreshPicField()}
+ else if(act0==='reset'){if(API.remote)return;try{localStorage.removeItem(LSK);localStorage.removeItem(LSIMG)}catch(x){}R=emptyState();S.chat=[];S.chatStage=0;S.chatData={};S.draft={};S.pic=null;S.wiz={step:1,path:[]};toast(t('resetOk'));location.hash='#/';render()}
+ else if(act0==='mention'){const ta=document.querySelector(`[name="${el.dataset.f}"]`);const pos=ta.selectionStart;const before=ta.value.slice(0,pos).replace(/@([\wäöüÄÖÜ]*)$/,'@'+el.dataset.dep+' ');ta.value=before+ta.value.slice(pos);ta.focus();const cb=document.querySelector(`#depts input[value="${el.dataset.dep}"]`);if(cb&&!cb.checked){cb.checked=true;cb.closest('.ck').classList.add('on')}closeMention();updateProg();toast('@'+el.dataset.dep+' · '+t('notified'))}
+});
+function liveOrRender(){if(route().parts[0]==='messages')renderMessagesLive();else{const y=window.scrollY;render();window.scrollTo(0,y)}}
+function closeMention(){document.querySelectorAll('.mbox').forEach(b=>b.remove())}
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.filter){const k=el.dataset.filter;if(k==='people')S.q=el.value;else S.filters[k]=el.value;if(k==='q'||k==='people'){clearTimeout(el._t);el._t=setTimeout(()=>{const pos=el.selectionStart;render();const n=document.querySelector(`[data-filter="${k}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}},250)}else render();return}
+ if(el.dataset.count){const c=document.getElementById('cnt');if(c)c.textContent=el.value.length+' / 280'}
+ if(el.dataset.dup){clearTimeout(window._dt);window._dt=setTimeout(dupCheck,300)}
+ if(el.dataset.prog)updateProg();
+ if(el.dataset.mention){closeMention();const m=el.value.slice(0,el.selectionStart).match(/@([\wäöüÄÖÜ]*)$/);if(m){const q=m[1].toLowerCase();const opts=DEPTS.filter(d=>d.k.toLowerCase().startsWith(q));if(opts.length){const b=document.createElement('div');b.className='mbox';b.innerHTML=opts.map(d=>`<button type="button" data-act="mention" data-dep="${d.k}" data-f="${el.name}">${ic('at')}<span><b>${d.k}</b><div class="xs mut">${esc(L(d))}</div></span></button>`).join('');el.parentNode.appendChild(b)}}}
+ if(el.type==='checkbox'||el.type==='radio'){const box=el.closest('[data-max]');if(box&&el.checked&&box.querySelectorAll('input:checked').length>+box.dataset.max){el.checked=false;toast(t('pickTags'))}document.querySelectorAll(`input[name="${el.name}"]`).forEach(x=>x.closest('.ck')&&x.closest('.ck').classList.toggle('on',x.checked))}
+});
+document.addEventListener('change',async e=>{const el=e.target;if(el.dataset.filter&&el.tagName==='SELECT'){S.filters[el.dataset.filter]=el.value;render()}
+ if(el.dataset.newdm&&el.value){location.hash='#/messages/'+el.value;return}
+ if(el.type==='checkbox'||el.type==='radio'){document.querySelectorAll(`input[name="${el.name}"]`).forEach(x=>x.closest('.ck')&&x.closest('.ck').classList.toggle('on',x.checked));updateProg()}
+ if(el.type==='file'&&el.dataset.pic&&el.files[0]){const f=el.files[0];toast(t('uploading'));try{const id=await uploadImg(f);S.pic={img:id,name:f.name};refreshPicField();toast('✓ '+f.name)}catch(x){toast(t('upFail'))}}});
+function formDraft(){const f=document.getElementById('ideaform');if(!f)return null;const fd=new FormData(f);return {title:fd.get('title')||'',problem:fd.get('problem')||'',solution:fd.get('solution')||'',benefits:fd.getAll('benefits'),feas:fd.get('feas')||'',depts:fd.getAll('depts'),area:fd.get('area')||''}}
+function updateProg(){const d=formDraft();if(!d)return;S.draft=d;const p=document.getElementById('prog');if(p)p.innerHTML=progressBox(milestones(d))}
+function dupCheck(){const b=document.getElementById('dupbox');if(!b)return;const f=b.closest('form');const txt=[...f.querySelectorAll('[data-dup]')].map(x=>x.value).join(' ');if(txt.trim().length<15){b.innerHTML='';return}
+ const sims=similarTo(txt,null,.15);b.innerHTML=`<div class="card mt" style="background:#fafbfc;padding:12px 14px"><div class="row sm"><b>${ic('sparkles')} ${t('dup')}</b></div>${sims.length?`<div class="xs mut" style="margin:4px 0">${t('dupHint')}</div>`+sims.map(x=>`<a class="lead sm" href="#/idea/${x.i.id}" target="_blank"><span style="flex:1">${esc(L(x.i.title))}</span><span class="chip ${x.s>.35?'r':'y'}">${Math.round(x.s*100)}%</span><span class="chip">${ic('thumb-up')} ${votes(x.i)}</span></a>`).join(''):`<div class="xs mut" style="margin-top:4px">${t('dupNone')}</div>`}</div>`}
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.mention)setTimeout(closeMention,200)});
+document.addEventListener('submit',async e=>{const f=e.target;const k=f.dataset.form;if(!k)return;e.preventDefault();const fd=new FormData(f);
+ if(k==='chat'){const m=(fd.get('m')||'').trim();if(!m)return;chatStep(m);return}
+ if(k==='profile'){const name=(fd.get('name')||'').trim();if(name.length<2)return;const edit=f.dataset.edit==='1'&&ME;const id=edit?ME:'p'+nextId();
+  const ok=await act({type:'profile',user:{id,name,role:fd.get('role')||'',bu:fd.get('bu'),desk:fd.get('desk')==='1',skills:fd.getAll('skills').slice(0,6),interests:fd.getAll('interests').slice(0,6),bio:fd.get('bio')||''}});
+  if(ok){ME=id;lsSet(LSME,ME);closeOvl();if(!edit)location.hash='#/user/'+id;render();toast('✓ '+name)}return}
+ if(!needMe())return;
+ if(k==='comment'){const tx=(fd.get('c')||'').trim();if(!tx)return;act({type:'comment',ref:f.dataset.id,u:ME,t:tx});liveOrRender();return}
+ if(k==='solution'){const tx=(fd.get('t')||'').trim();if(!tx)return;act({type:'solution',ref:f.dataset.id,u:ME,t:tx});toast(t('solOk'));liveOrRender();return}
+ if(k==='dm'){const inp=f.querySelector('input');const tx=(inp.value||'').trim();if(!tx)return;inp.value='';act({type:'msg',from:ME,to:f.dataset.to,t:tx});renderMessagesLive();inp.focus();return}
+ const demo={gender:fd.get('gender')||'',work:fd.get('work')||'',place:fd.get('place')||''};
+ if(k==='bv'){act({type:'bv',u:ME,title:fd.get('title'),desc:fd.get('desc'),bu:fd.get('bu')});toast(t('thanksBV'));location.hash='#/';return}
+ const picOf=txt=>({img:S.pic&&S.pic.img||'',ill:S.pic&&S.pic.ill||pickIll(txt)});
+ if(k==='problem'){const p=fd.get('problem').trim();const words=p.split(/\s+/);const title=words.slice(0,9).join(' ').replace(/[.,;:!?]+$/,'')+(words.length>9?'…':'');
+  const n=Object.assign({id:nextId(),route:'problem',title,problem:p,solution:'',area:fd.get('area')||'',author:ME,anon:!!fd.get('anon'),bu:fd.get('bu'),benefits:[],depts:[],feas:'',demo},picOf(p));
+  if(!n.img&&n.ill==='idea')n.ill='problem';
+  act({type:'idea',idea:n});S.pic=null;toast(t('thanksPB'));location.hash='#/idea/'+n.id;return}
+ if(k==='idea'){const d=formDraft();const n=Object.assign({id:nextId(),route:f.dataset.kind==='challenge'?'challenge':'idea',title:d.title,problem:d.problem,solution:d.solution,area:d.area,author:ME,bu:fd.get('bu'),benefits:d.benefits,depts:d.depts,feas:d.feas,demo},picOf(d.title+' '+d.problem+' '+d.solution));
+  act({type:'idea',idea:n});S.draft={};S.chat=[];S.chatStage=0;S.chatData={};S.pic=null;toast(t('thanksID')+(d.depts.length?' · '+d.depts.map(x=>'@'+x).join(' ')+' '+t('notified'):''));location.hash='#/idea/'+n.id}
+});
+/* ---------- simulated AI writing helper ---------- */
+function chatStep(m){S.chat.push({a:0,t:m});const D=S.chatData;
+ if(S.chatStage===0){D.p=m;S.chat.push({a:1,t:t('aiQ2')});S.chatStage=1}
+ else if(S.chatStage===1){D.c=m;S.chat.push({a:1,t:t('aiQ3')});S.chatStage=2}
+ else if(S.chatStage===2){D.s=/^(nein|no|nö|keine|none|weiß nicht|dont know|don't know)\b/i.test(m.trim())?'':m;S.chatStage=3;aiFill(true);return}
+ else{S.chat.push({a:1,t:S.lang==='de'?'Ich habe das ergänzt. Du kannst das Formular jetzt prüfen und einreichen.':'I added that. You can now check and submit the form.'});D.c=(D.c||'')+' '+m;aiFill(true);return}
+ rerenderChat()}
+function rerenderChat(){const c=document.getElementById('chat');if(!c){render();return}const tmp=document.createElement('div');tmp.innerHTML=chatBox();c.replaceWith(tmp.firstElementChild);const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight;const i=document.querySelector('#chat input');if(i)i.focus()}
+function cap(s){s=(s||'').trim();return s.charAt(0).toUpperCase()+s.slice(1)}
+function aiFill(fromChat){const D=S.chatData;const all=[D.p,D.c,D.s].join(' ').toLowerCase();
+ const first=(D.p||'').split(/[.!?\n]/)[0].replace(/^(also|ok|hallo|hi|ich finde|i think|mich nervt( es)?,? dass|es nervt,? dass|it annoys me that)\s*/i,'');
+ const words=first.split(/\s+/).filter(Boolean);const title=cap(words.slice(0,10).join(' '))+(words.length>10?'…':'');
+ const B=[];if(/zeit|minute|warte|dauer|langsam|time|wait|slow|delay|verzög/.test(all))B.push('time');if(/kosten|geld|teuer|€|euro|cost|money|expensive/.test(all))B.push('cost');if(/rücken|verletz|gefahr|sicher|rutsch|unfall|heben|schwer|back|injur|danger|safe|slip|accident|lift|heavy|stress|belast/.test(all))B.push('safety');if(/anstreng|mühsam|nervig|umständlich|hard|tiring|annoying|cumbersome|stress/.test(all))B.push('ease');if(/passagier|fluggast|kunde|passenger|customer/.test(all))B.push('pax');if(/umwelt|energie|co2|müll|environment|energy|waste/.test(all))B.push('green');
+ const DP=[];if(/system|app|tablet|laptop|computer|pc|software|wlan|wifi|daten|data|scanner|kamera|camera|ki\b|ai\b|digital/.test(all))DP.push('IT');if(/kaufen|anschaffen|bestellen|buy|purchase|order|gerät|equipment/.test(all))DP.push('Einkauf');if(B.includes('safety'))DP.push('Arbeitssicherheit');if(/gepäck|beladen|koffer|baggage|bags|loading|ramp/.test(all))DP.push('Handling');if(/reparat|wartung|technik|repair|maintenance|machine|maschine/.test(all))DP.push('Technik');
+ const area=((D.p+' '+D.c).match(/(gate\s?[a-z]?\d*|halle\s?\w*|hall\s?\w*|stand\s?\d+|terminal\s?\d|vorfeld|apron|cargo|gepäckhalle|baggage hall)/i)||[''])[0];
+ const feas=D.s?(/robot|ki|ai|sensor|kamera|camera|exo|autonom|system|app/.test(all)?'C':/kauf|buy|gerät|tablet|anschaff/.test(all)?'M':'E'):'';
+ S.draft={title,problem:cap([D.p,D.c].filter(Boolean).join(' – ')),solution:cap(D.s||''),benefits:[...new Set(B)],depts:[...new Set(DP)],feas,area:cap(area)};
+ if(fromChat)S.chat.push({a:1,t:t('aiDone')+(S.draft.depts.length?`\n\n${S.lang==='de'?'Markiert':'Tagged'}: ${S.draft.depts.map(x=>'@'+x).join(', ')}`:'')+(!D.s?`\n\n${S.lang==='de'?'Ohne Lösung? Dann passt auch die Problem Box.':'No solution? The Problem Box fits too.'}`:'')});
+ render();setTimeout(()=>{dupCheck();const c=document.getElementById('chat');if(c&&window.innerWidth<760)document.getElementById('ideaform').scrollIntoView({behavior:'smooth'})},50)}
+document.getElementById('logo').innerHTML=ic('plane');
+render();
+apiInit().then(()=>{render();if(!ME||user(ME).ghost)showProfile(false)});
+</script>
+</body>
+</html>
